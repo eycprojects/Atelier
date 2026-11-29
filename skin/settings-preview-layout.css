@@ -1,0 +1,9 @@
+.atelier-settings .settings-content{scroll-padding-top:24px}
+.atelier-settings .settings-live-preview{position:relative;top:auto;z-index:auto;background:var(--atelier-surface,#17140f);border-radius:18px;isolation:isolate}
+.atelier-settings .settings-preview-group{padding:18px;margin-block:22px;display:grid;gap:14px}.settings-preview-group>.profile-confirmation-preview{margin:0}.settings-preview-group>.settings-revert,.settings-preview-group>.settings-action{justify-self:end;margin:0;min-height:44px}
+.atelier-settings .recipe-demo-wrap.settings-live-preview{padding:20px;margin-bottom:24px;border:1px solid var(--atelier-border,#74654a)}
+.atelier-settings .sleep-settings-heading.settings-live-preview{padding:16px;margin-bottom:18px;gap:16px}.atelier-settings .quote-sample.settings-live-preview{padding:20px;border:1px solid var(--atelier-border,#74654a)}
+.atelier-settings .startup-status-preview.settings-live-preview{padding:18px;min-height:64px;border:1px solid var(--atelier-border,#74654a)}
+.atelier-settings .service-order-heading{position:relative;top:auto;z-index:auto;padding:12px 0;background:var(--atelier-surface,#17140f)}
+.settings-preview-group .completion-inline-preview{width:100%;box-sizing:border-box}
+@container atelier-settings-content (max-width:520px){.sleep-settings-heading.settings-live-preview{flex-wrap:wrap}}

@@ -1,0 +1,85 @@
+.cup-switch-button{display:flex;align-items:center;gap:7px;border:1px solid #524a3b;border-radius:13px;background:#1b1812;color:#e4d0ac;padding:9px 11px;font-size:10px;min-height:40px;white-space:nowrap}.cup-switch-button i{font-style:normal;color:#aa9878}.cup-switch-button:hover{background:#282218;border-color:#bca477}.cup-setting{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #333a3b;padding-bottom:20px;margin-bottom:22px}.cup-setting strong,.cup-setting small{display:block}.cup-setting strong{font-size:14px;margin-top:8px;font-weight:450}.cup-setting small{font-size:10px;color:#a9b5b9;margin-top:6px}.cup-setting button{border:1px solid #756246;background:#292219;color:#ead7b2;border-radius:12px;padding:12px;font-size:11px;min-height:44px;flex-shrink:0}.cup-picker{--accent:#d9bf8c;width:780px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);position:fixed;inset:0;margin:auto;background:#080a0a;border-color:#494238;border-radius:28px;padding:24px;overflow:auto;color:#f1f0ec}.cup-picker .sheet-header{background:#080a0a;border-bottom-color:#252a29}.cup-picker .sheet-header h3{font-size:25px}.cup-picker .sheet-header p{font-size:11px;color:#909b9b}.cup-picker::backdrop{background:#000b;backdrop-filter:blur(9px)}.cup-picker-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(200px,1fr);gap:20px;align-items:center}.cup-gallery{min-width:0}.cup-carousel{display:flex;position:relative;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:14px var(--cup-carousel-padding,14%);touch-action:pan-x;min-width:0;isolation:isolate}.cup-carousel::-webkit-scrollbar{display:none}.cup-slide{flex:0 0 var(--cup-card-width,72%);height:276px;min-width:0;display:grid;place-items:center;border:0;background:transparent;padding:10px 0;scroll-snap-align:center;opacity:.24;transform:scale(.82);transition:opacity .26s,transform .3s cubic-bezier(.2,.8,.2,1);overflow:visible;cursor:pointer}.cup-slide.is-preview{opacity:1;transform:scale(1)}.cup-slide img{width:100%;height:100%;max-height:250px;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 15px 13px #0006)}.cup-gallery-nav{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:0}.cup-gallery-nav button{width:44px;height:44px;border:1px solid #353b39;border-radius:50%;background:#151918;color:#d5dbd7;font-size:18px}.cup-gallery-nav button:hover:enabled{border-color:#b6a17c;background:#242117}.cup-gallery-nav span{font-family:var(--font-mono);font-size:10px;color:#8d9995;min-width:40px;text-align:center}.cup-details{min-width:0;padding:6px 4px 6px 0}.cup-maker{font-size:10px;color:#baa582;letter-spacing:1.7px;text-transform:uppercase;display:block}.cup-name{font-size:34px;line-height:1.08;letter-spacing:-1.1px;font-weight:400;margin:12px 0}.cup-description{font-size:12px;line-height:1.7;color:#a4afac;min-height:42px}.cup-current-state{display:inline-flex;align-items:center;gap:6px;color:#a9b8ad;font-size:10px;margin:12px 0 20px}.cup-current-state:before{content:'';width:5px;height:5px;border-radius:50%;background:#b8ad93}.cup-reference{display:inline-block;font-size:10px;color:#87958e;margin-top:15px;text-underline-offset:4px}.cup-reference[hidden]{display:none}.cup-thumbnails{position:relative;display:flex;gap:7px;overflow-x:auto;padding:10px 2px 8px;margin-top:20px;border-top:1px solid #252a28;scrollbar-width:thin;scrollbar-color:#4c4537 transparent;overscroll-behavior-x:contain}.cup-thumbnail{position:relative;flex:0 0 68px;border:1px solid transparent;border-radius:13px;min-width:0;background:#101413;padding:5px;display:flex;align-items:center;flex-direction:column;justify-content:space-between;gap:3px;color:#8e9b94;min-height:76px}.cup-thumbnail img{width:48px;height:45px;object-fit:contain;pointer-events:none}.cup-thumbnail>span{font-size:8px;line-height:1.3;white-space:nowrap}.cup-thumbnail[aria-pressed=true]{border-color:#d9bf8c;color:#f4e6cb;background:#252016}.cup-thumbnail.on-machine:after{content:'✓';position:absolute;right:3px;top:3px;font-size:8px;color:#172018;background:#c9d8c5;width:12px;height:12px;display:grid;place-items:center;border-radius:50%}.cup-locked-note{font-size:11px;color:#d9bf8c;margin-top:8px}@media(max-width:680px){.cup-picker{padding:20px;border-radius:24px}.cup-picker .sheet-header{top:-20px;margin:-20px -20px 14px;padding:20px 20px 13px}.cup-picker-layout{grid-template-columns:1fr;gap:8px}.cup-slide{height:225px}.cup-slide img{max-height:210px}.cup-details{padding:4px 4px 0}.cup-name{font-size:29px;margin:8px 0}.cup-maker{font-size:9px}.cup-description{font-size:11px;min-height:0}.cup-current-state{margin:9px 0 13px}.cup-reference{margin-top:11px}.cup-thumbnails{margin-top:17px}.cup-gallery-nav{gap:24px}.cup-gallery-nav button{width:40px;height:40px}.cup-thumbnail{flex-basis:62px}.cup-switch-button{padding:8px 9px;font-size:9px}.machine-tools{gap:6px}.camera-option{gap:6px}}@media(prefers-reduced-motion:reduce){.cup-slide{transition:none;transform:none}.cup-slide.is-preview{transform:none}}
+
+.cup-slide img,.cup-thumbnail img{transform:scale(var(--cup-image-scale,1))}
+/* Centred, circular gallery: the neighbouring cups remain visible as swipe cues. */
+.cup-picker{width:900px;padding:24px 28px}.cup-picker .sheet-header h3{font-size:15px;letter-spacing:0}.cup-picker .sheet-header p{font-size:10px}.cup-picker-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:3px 2px 0}.cup-details{padding:0;min-width:0}.cup-name{font-size:29px;margin:8px 0;letter-spacing:-.8px}.cup-description{min-height:0;margin:0;font-size:11px}.cup-info-links{display:flex;align-items:center;gap:16px;margin-top:8px}.cup-current-state,.cup-reference{margin:0;font-size:9px}.cup-carousel{gap:26px;padding-top:12px;padding-bottom:4px;touch-action:pan-y;cursor:grab;scroll-snap-type:x mandatory}.cup-carousel.is-dragging{cursor:grabbing;scroll-snap-type:none}.cup-slide{height:300px;opacity:.32;filter:blur(2.2px);transform:scale(.76);transition:opacity .25s,transform .32s,filter .32s}.cup-slide.is-preview{opacity:1;filter:blur(0);transform:scale(1)}.cup-slide img{max-height:276px}.cup-thumbnails{margin-top:12px}.cup-thumbnail>span{max-width:66px;overflow:hidden;text-overflow:ellipsis}.cup-gallery-nav{gap:22px}.cup-gallery-nav button{width:38px;height:38px}.cup-gallery-nav button:active{transform:scale(.92)}
+@media(max-width:680px){.cup-picker{padding:18px;max-width:calc(100% - 16px)}.cup-picker .sheet-header{top:-18px;margin:-18px -18px 12px;padding:16px 18px 12px}.cup-name{font-size:23px}.cup-picker-top{gap:10px}.cup-description{font-size:10px;line-height:1.45}.cup-maker{font-size:8px}.cup-info-links{flex-wrap:wrap;gap:5px 12px}.cup-slide{height:245px}.cup-slide img{max-height:222px}.cup-carousel{gap:14px}.cup-thumbnails{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.cup-slide{transition:none;animation:none!important}}
+
+/* Bring the two swipe cues inward without shrinking the hero cup. */
+.cup-slide.is-left-neighbour{transform:translateX(72px) scale(.76)}.cup-slide.is-right-neighbour{transform:translateX(-72px) scale(.76)}.cup-slide.is-preview{position:relative;z-index:2}
+@media(max-width:680px){.cup-slide.is-left-neighbour{transform:translateX(36px) scale(.76)}.cup-slide.is-right-neighbour{transform:translateX(-36px) scale(.76)}}
+@media(prefers-reduced-motion:reduce){.cup-slide.is-left-neighbour{transform:translateX(72px) scale(.76)}.cup-slide.is-right-neighbour{transform:translateX(-72px) scale(.76)}}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){.cup-slide.is-left-neighbour{transform:translateX(36px) scale(.76)}.cup-slide.is-right-neighbour{transform:translateX(-36px) scale(.76)}}
+
+/* Optical glass uses a photographic black matte, screened into the dark gallery. */
+.cup-carousel{background:#080a0a}.cup-slide:has(img[data-preview-blend="screen"]){mix-blend-mode:screen}.cup-thumbnail img[data-preview-blend="screen"]{mix-blend-mode:screen}
+
+/* One gesture controller owns horizontal motion; CSS snap must not fight it. */
+.cup-carousel,.cup-carousel.is-dragging{scroll-snap-type:none;scroll-behavior:auto}.cup-carousel.is-dragging .cup-slide,.cup-carousel.is-recentring .cup-slide{transition:none}.cup-carousel.is-dragging{user-select:none;-webkit-user-select:none}
+.cup-carousel:focus-visible,.cup-slide:focus-visible{outline:2px solid var(--accent,#d9bf8c);outline-offset:-2px;border-radius:18px}
+
+/* A short acknowledgement stays on the cup that was actually tapped. */
+.cup-slide{position:relative}.cup-selection-check{position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:3;display:grid;place-items:center;width:var(--cup-check-size,102px);height:var(--cup-check-size,102px);border:1px solid var(--brew-outline,#f5e5c5);border-radius:50%;background:var(--brew-fill,#dbc49a);color:var(--brew-text,#352819);box-shadow:0 3px 16px #0006;opacity:0;pointer-events:none;transform:translateY(4px) scale(.72)}.cup-selection-check svg{width:60%;height:60%}.cup-slide:before{content:'';position:absolute;inset:18% 10% 12%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,#d9bf8c26,transparent 68%);opacity:0;pointer-events:none}.cup-slide.is-selected{z-index:3}.cup-slide.is-selected img{animation:none}.cup-slide.is-selected:before{animation:cup-selected-halo .28s ease-out both}.cup-slide.is-selected .cup-selection-check{animation:cup-selected-check .32s cubic-bezier(.2,.8,.2,1) both}.cup-picker.is-selecting .cup-carousel{overflow-x:hidden;touch-action:none}.cup-picker.is-selecting .cup-carousel,.cup-picker.is-selecting .cup-thumbnails,.cup-picker.is-selecting .cup-gallery-nav,.cup-picker.is-selecting .cup-edit-button{pointer-events:none}.cup-selection-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes cup-selected-halo{0%{opacity:0;transform:scale(.9)}65%{opacity:1;transform:scale(1.03)}100%{opacity:.75;transform:scale(1)}}
+@keyframes cup-selected-check{0%{opacity:0;transform:translateY(4px) scale(.72)}65%{opacity:1;transform:translateY(-1px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.cup-slide.is-selected{transition:none}.cup-slide.is-selected img,.cup-slide.is-selected:before,.cup-slide.is-selected .cup-selection-check{animation:none}.cup-slide.is-selected:before{opacity:.75}.cup-slide.is-selected .cup-selection-check{opacity:1;transform:none}}
+
+/* Continuous depth follows the finger rather than jumping when the centre index changes. */
+.cup-picker .cup-carousel{gap:var(--cup-carousel-gap,26px)}
+.cup-picker .cup-slide{opacity:var(--cup-depth-opacity,.32);transform:translateX(var(--cup-depth-shift,0px)) scale(var(--cup-depth-scale,.8));filter:blur(var(--cup-depth-blur,2px));transition:none;will-change:transform,opacity}
+.cup-picker[data-visible-cups="5"] .cup-slide img{max-height:310px}
+@media(prefers-reduced-motion:reduce){.cup-picker .cup-slide{will-change:auto}}
+
+.cup-picker .cup-slide{margin-inline-end:var(--cup-overlap,0px)}
+
+/* Shared-element handoff from the gallery into the live 3D scene. */
+.cup-to-machine{position:fixed;inset:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none!important;z-index:2147483647;transform-origin:0 0;will-change:transform,opacity;max-width:none;max-height:none;box-shadow:none;}
+.cup-to-machine::backdrop{background:transparent;pointer-events:none;}
+.cup-to-machine img{display:block;width:100%;height:100%;object-fit:contain;transform:none;filter:drop-shadow(0 6px 8px #0004);}
+.cup-picker .cup-slide.is-departing img,.cup-picker .cup-slide.is-departing .cup-selection-check{visibility:hidden;}
+@media(prefers-reduced-motion:reduce){.cup-to-machine{display:none!important;}}
+
+/* The native dialog closes immediately for focus and machine-operation guards.
+   Discrete display/overlay transitions retain only its non-interactive exit paint. */
+@supports (transition-behavior:allow-discrete){
+ dialog.cup-picker[data-cup-motion]{
+  opacity:0;translate:none;scale:.92;transform-origin:50% 50%;animation:none;
+  transition:opacity var(--cup-menu-exit,260ms) ease-in,
+   translate var(--cup-menu-exit,260ms) cubic-bezier(.4,0,.7,1),
+   scale var(--cup-menu-exit,260ms) cubic-bezier(.4,0,.7,1),
+   display var(--cup-menu-exit,260ms) allow-discrete,overlay var(--cup-menu-exit,260ms) allow-discrete;
+ }
+ dialog.cup-picker[data-cup-motion][open]{
+  opacity:1;translate:none;scale:none;
+  transition-duration:var(--cup-menu-enter,400ms);
+  transition-timing-function:cubic-bezier(.16,1,.3,1);
+ }
+ dialog.cup-picker[data-cup-motion]::backdrop{
+  opacity:0;transition:opacity var(--cup-menu-exit,260ms) ease-out,
+   display var(--cup-menu-exit,260ms) allow-discrete,overlay var(--cup-menu-exit,260ms) allow-discrete;
+ }
+ dialog.cup-picker[data-cup-motion][open]::backdrop{opacity:1;transition-duration:var(--cup-menu-enter,400ms)}
+ dialog.cup-picker[data-cup-motion]:not([open]){pointer-events:none}
+ @starting-style{
+  dialog.cup-picker[data-cup-motion][open]{opacity:0;translate:none;scale:.92}
+  dialog.cup-picker[data-cup-motion][open]::backdrop{opacity:0}
+ }
+}
+dialog.cup-picker[data-cup-motion=instant],dialog.cup-picker[data-cup-motion=instant]::backdrop{transition:none!important;animation:none!important;translate:none;scale:none}
+@media(prefers-reduced-motion:reduce){
+ dialog.cup-picker[data-cup-motion],dialog.cup-picker[data-cup-motion]::backdrop{transition:none!important;animation:none!important;translate:none!important;scale:none!important}
+}
+
+/* A centred acknowledgement, independent of the gallery's travel style. */
+.cup-selection-check{overflow:hidden;box-shadow:0 5px 28px #0007,0 0 28px color-mix(in srgb,var(--brew-fill,#dbc49a) 22%,transparent)}
+.cup-picker[data-cup-selection="draw"] .is-selected .cup-selection-check{animation:cup-check-draw-in .26s ease-out both}
+.cup-picker[data-cup-selection="draw"] .is-selected .cup-selection-check path{stroke-dasharray:16;animation:cup-check-stroke .3s ease-out both}
+.cup-picker[data-cup-selection="glimmer"] .is-selected .cup-selection-check{animation:cup-selected-check .32s cubic-bezier(.2,.8,.2,1) both}
+.cup-picker[data-cup-selection="glimmer"] .is-selected .cup-selection-check:after{content:'';position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 38%,#fff9 50%,transparent 62%);animation:cup-check-glimmer .36s ease-out both;pointer-events:none}
+.cup-picker[data-cup-selection="still"] .is-selected .cup-selection-check{animation:none;opacity:1;transform:none}
+.cup-picker[data-cup-selection="off"] .cup-selection-check{display:none}
+@keyframes cup-check-stroke{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
+@keyframes cup-check-draw-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes cup-check-glimmer{from{transform:translateX(-75%)}to{transform:translateX(75%)}}
+@media(prefers-reduced-motion:reduce){.cup-picker .is-selected .cup-selection-check,.cup-picker .is-selected .cup-selection-check path{animation:none;stroke-dashoffset:0}.cup-picker .is-selected .cup-selection-check:after{display:none}}

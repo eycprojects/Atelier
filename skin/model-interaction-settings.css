@@ -1,0 +1,42 @@
+.screen .workspace-toolbar.model-toolbar{position:absolute;top:2px;left:0;right:auto;width:64.4px;max-width:none;display:flex;flex-direction:column;gap:18px;z-index:4;isolation:isolate}
+.screen .workspace-toolbar.model-toolbar[data-placement=right]{left:auto;right:0}
+.screen .model-toolbar .model-toolbar-icon{position:relative;display:grid;place-items:center;width:64.4px;height:64.4px;min-width:64.4px;min-height:64.4px;padding:0;border:1px solid #74654a;border-radius:50%;color:#e4d0ac;background:linear-gradient(145deg,#28241c,#131411);box-shadow:inset 0 1px 0 #e7d4a614,0 4px 18px #0004;touch-action:manipulation;cursor:pointer;transition:transform .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.screen .model-toolbar .model-toolbar-icon>svg{width:28.75px;height:28.75px;grid-area:1/1;pointer-events:none}
+.screen .model-toolbar .cup-switch-button>span,.model-toolbar-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.screen .model-toolbar .cup-switch-button>i{display:none}
+.screen .model-toolbar .model-toolbar-icon:disabled{opacity:.45;cursor:default}
+.screen .model-toolbar .model-toolbar-icon:focus-visible{outline:2px solid #f4dfb5;outline-offset:4px}
+.screen .model-toolbar .model-toolbar-icon:active:enabled{transform:scale(.93);border-color:#e8d2a4;background:#343024}
+.screen .model-toolbar .model-toolbar-icon::after{content:attr(data-tooltip);position:absolute;top:50%;left:calc(100% + 12px);width:max-content;max-width:min(260px,calc(100vw - 108px));padding:9px 12px;border:1px solid #62533b;border-radius:11px;background:#171912;color:#e9ddc5;font-size:13px;font-weight:400;line-height:1.4;text-align:left;white-space:normal;box-shadow:0 6px 24px #0008;pointer-events:none;opacity:0;transform:translate(4px,-50%);transition:opacity .15s ease,transform .15s ease;z-index:2}
+.screen .model-toolbar[data-placement=right] .model-toolbar-icon::after{left:auto;right:calc(100% + 12px);transform:translate(-4px,-50%)}
+.screen .model-toolbar .model-toolbar-icon:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+.screen .model-toolbar .model-recenter-check{opacity:0;transform:scale(.7);transition:opacity .16s ease,transform .2s ease}
+.screen .model-toolbar .model-recenter-symbol{transition:opacity .16s ease,transform .28s ease}
+.screen .model-toolbar .model-recenter.is-confirmed{border-color:#c8b082;box-shadow:0 0 22px #d6bb7828,inset 0 0 0 1px #e9d3a025}
+.screen .model-toolbar .model-recenter.is-confirmed .model-recenter-check{opacity:1;transform:scale(1)}
+.screen .model-toolbar .model-recenter.is-confirmed .model-recenter-symbol{opacity:0;transform:rotate(-35deg) scale(.8)}
+@media(hover:hover){.screen .model-toolbar .model-toolbar-icon:hover:enabled{background:#302b20;border-color:#ccb280;box-shadow:inset 0 1px 0 #e7d4a61a,0 5px 20px #0005}.screen .model-toolbar .model-toolbar-icon:hover:enabled::after{opacity:1;transform:translate(0,-50%)}}
+.model-interaction-result{min-height:20px;margin:0 0 14px}
+.model-placement-options,.model-mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.model-mode-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.model-interaction-choice{display:flex;flex-direction:column;gap:8px;padding:18px;min-width:0;border:1px solid #43483d;border-radius:16px;background:#0b100c;color:#e5e5d8;text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .16s ease}
+.model-interaction-choice strong{font-size:calc(17px * var(--atelier-text-scale,1));font-weight:500;line-height:1.35}.model-interaction-choice>span:not(.model-placement-preview){font-size:calc(14px * var(--atelier-text-scale,1));line-height:1.5;color:#b4beaf}
+.model-interaction-choice[aria-pressed=true]{border-color:#c5ab7b;background:#28281d;box-shadow:inset 0 0 0 1px #d8bc7f30}
+.model-interaction-choice[aria-pressed=true] strong{color:#f1dfb8}.model-interaction-choice:focus-visible{outline:2px solid #edd3a3;outline-offset:3px}.model-interaction-choice:active:enabled{transform:scale(.98)}.model-interaction-choice:disabled{opacity:.45;cursor:default}
+.model-placement-preview{position:relative;display:block;height:90px;width:100%;border:1px solid #4b4c3c;border-radius:10px;background:radial-gradient(ellipse at 48% 72%,#43453755,transparent 55%),#080b09;overflow:hidden}
+.placement-favourites{position:absolute;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;inset:10px 10px auto;height:12px}.placement-favourites i{border-radius:3px;background:#b59b6744;border:1px solid #b59b6766}.placement-icons{position:absolute;left:11px;top:31px;display:flex;flex-direction:column;gap:6px}.placement-icons i{width:17px;height:17px;border:1px solid #d2ba87;border-radius:50%;background:#c6ac7622}.model-placement-preview.right .placement-icons{left:auto;right:11px}
+.model-interaction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.model-interaction-grid .settings-field{margin:0;align-content:start}.model-interaction-grid .settings-field small{min-height:38px}
+.model-interaction-range{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:calc(16px * var(--atelier-text-scale,1));line-height:1.4;color:#dfe3d6}
+.model-range-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.model-range-heading>span{min-width:0}.model-range-heading output{font-variant-numeric:tabular-nums;color:#edcf98;white-space:nowrap}
+.model-interaction-range input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;min-height:44px;padding:0;margin:0;background:transparent;accent-color:#d7bd86;cursor:pointer}
+.model-interaction-range input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(to right,#d6bb82 var(--model-range-progress,0%),#3d493a var(--model-range-progress,0%))}
+.model-interaction-range input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border:1px solid #f1dba9;border-radius:50%;background:#d7bd86;box-shadow:0 2px 6px #0007}
+.model-interaction-range input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:#3d493a}.model-interaction-range input[type=range]::-moz-range-progress{height:6px;border-radius:4px;background:#d6bb82}.model-interaction-range input[type=range]::-moz-range-thumb{width:23px;height:23px;border:1px solid #f1dba9;border-radius:50%;background:#d7bd86}
+.model-interaction-range input[type=range]:focus-visible{outline:2px solid #edd3a3;outline-offset:1px;border-radius:7px}.model-interaction-range input[type=range]:disabled{opacity:.4;cursor:default}.model-interaction-range small{font-size:calc(13px * var(--atelier-text-scale,1));line-height:1.5;color:#b0bcaa}
+.model-interaction-card>.settings-revert{margin-top:2px}.model-interaction-availability{margin:18px 0 4px}
+.model-size-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.model-size-range{grid-template-columns:1fr}
+@container atelier-settings-content (max-width:600px){.model-size-options{grid-template-columns:1fr}}
+@media(max-width:1000px){.model-mode-options{grid-template-columns:1fr}.model-interaction-choice{padding:15px}.model-interaction-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.screen .workspace-toolbar.model-toolbar{width:57.5px;gap:16px}.screen .model-toolbar .model-toolbar-icon{width:57.5px;height:57.5px;min-width:57.5px;min-height:57.5px}.screen .model-toolbar .model-toolbar-icon>svg{width:27.6px;height:27.6px}.model-placement-options{grid-template-columns:1fr}.model-placement-preview{height:86px}.model-interaction-choice strong{font-size:calc(16px * var(--atelier-text-scale,1))}.model-interaction-choice>span:not(.model-placement-preview){font-size:calc(13px * var(--atelier-text-scale,1))}.model-interaction-range{font-size:calc(14px * var(--atelier-text-scale,1))}}
+@media(prefers-reduced-motion:reduce){.screen .model-toolbar .model-toolbar-icon,.screen .model-toolbar .model-toolbar-icon::after,.screen .model-toolbar .model-recenter-symbol,.screen .model-toolbar .model-recenter-check,.model-interaction-choice{transition:none}.screen .model-toolbar .model-toolbar-icon:active:enabled,.model-interaction-choice:active:enabled{transform:none}.screen .model-toolbar .model-recenter.is-confirmed .model-recenter-symbol{transform:none}}

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "decent-little-tipsy",
+    "name": "Little Tipsy · Espresso",
+    "maker": "Decent Espresso",
+    "detail": "90 ml · White porcelain",
+    "source": "https://decentespresso.com/tipsy",
+    "model": "mesh",
+    "imageScale": 1,
+    "previewBounds": [
+      0.07552,
+      0.92448
+    ]
+  },
+  {
+    "id": "decent-tipsy",
+    "name": "Tipsy · Milk / Latte",
+    "maker": "Decent Espresso",
+    "detail": "180 ml · White porcelain",
+    "source": "https://decentespresso.com/tipsy",
+    "model": "mesh",
+    "imageScale": 1,
+    "previewBounds": [
+      0.07552,
+      0.92448
+    ]
+  },
+  {
+    "id": "decent-stacky",
+    "name": "Stacky · Stackable",
+    "maker": "Decent Espresso",
+    "detail": "250 ml · White porcelain",
+    "source": "https://decentespresso.com/stacky",
+    "model": "mesh",
+    "imageScale": 1,
+    "previewBounds": [
+      0.07552,
+      0.92448
+    ]
+  }
+]

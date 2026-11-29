@@ -1,0 +1,14 @@
+{
+  "name": "decaid-atelier",
+  "private": true,
+  "imports": {
+    "#atelier-cup-models": "./design/curated-cups.json"
+  },
+  "scripts": {
+    "build": "python3 skin/build.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

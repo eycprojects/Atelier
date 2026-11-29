@@ -1,0 +1,120 @@
+.pixel-yield-options{display:grid;gap:14px;margin:18px 0 24px}
+.pixel-yield-choice{display:flex;flex-direction:column;gap:9px;padding:18px;border:1px solid var(--atelier-chrome-border,#625138);border-radius:18px;background:#17130d;color:var(--atelier-chrome-ink,#e4d4b7);text-align:left;min-width:0;transition:background .2s,border-color .2s,scale .18s}
+.pixel-yield-choice strong{font-size:19px;font-weight:500}.pixel-yield-choice small{font-size:14px;line-height:1.5;color:#b9ad98}
+.pixel-yield-choice[aria-pressed=true]{background:#302719;border-color:var(--atelier-accent,#d9bf8c)}.pixel-yield-choice:active{scale:.99}
+.pixel-yield-heights{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 18px}.pixel-yield-heights [aria-pressed=true]{border-color:var(--atelier-accent,#d9bf8c);background:#302719}
+.pixel-yield-sample{display:block;position:relative;height:112px;width:100%;border-radius:24px;overflow:hidden;isolation:isolate;background:#342d25}
+.pixel-yield-canvas{position:absolute;left:0;top:0;display:block;pointer-events:none;image-rendering:pixelated;z-index:0;border-radius:inherit}
+.pixel-yield-canvas[hidden]{display:none}
+.screen.atelier .pixel-yield-control .touch-slider{grid-template-columns:minmax(0,1fr)}
+.screen.atelier .pixel-yield-control [data-adjust]{display:none}
+.screen.atelier .pixel-yield-control .slider-track,.yield-live-preview .pixel-yield-track{height:var(--pixel-yield-height,112px);border-radius:999px}
+.pixel-yield-track{isolation:isolate}
+/* The classic fill is replaced by the pixel canvas. Remove its SVG animations
+   from layout as well as sight; visibility:hidden still laid out four animated
+   groups on every frame in the Android trace. Switching to Classic restores it. */
+.pixel-yield-track>.slider-fill,.pixel-yield-track>.yield-finish-fill{display:none}
+.screen.atelier .pixel-yield-control .target-range{height:100%}
+.screen.atelier .pixel-yield-control .slider-thumb,.pixel-yield-track>.yield-finish-thumb,.pixel-yield-sample-lens{
+ border:1px solid #fff9;
+ background:linear-gradient(110deg,#ffffff28,#ffffff08 50%,#ffffff20);box-shadow:inset 1px 1px 0 #fff5,inset -1px -1px 0 #ffffff28,0 2px 8px #0003;
+}
+.pixel-yield-sample-lens{position:absolute;pointer-events:none}
+.yield-live-preview .pixel-yield-track{overflow:visible}
+@media(prefers-reduced-motion:reduce){.pixel-yield-choice{transition:none}.pixel-yield-choice:active{scale:1}}
+
+/* Gold framing is painted above the canvas rather than hidden underneath it. */
+.screen.atelier .pixel-yield-control .slider-track,.pixel-yield-track{
+ border-radius:999px;box-shadow:0 0 0 3px var(--atelier-accent,#d9bf8c),0 0 0 5px #292218,0 8px 22px #0005;
+}
+.pixel-yield-track:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--atelier-accent,#d9bf8c) 70%,transparent),inset 0 4px 9px #0004,inset 0 -5px 10px #0005;pointer-events:none;z-index:4}
+.pixel-yield-track>.pixel-yield-canvas{clip-path:inset(0 round 999px)}
+.screen.atelier .pixel-yield-control .slider-thumb,.pixel-yield-track>.yield-finish-thumb,.pixel-yield-sample-lens{
+ background:radial-gradient(120% 55% at 50% 105%,#ffbb862e,#83beff20 40%,transparent 68%),linear-gradient(105deg,#ffffff33,#ffffff05 30%,#ffffff05 65%,#ffffff30);
+ box-shadow:inset 0 0 0 1px #ffffff26,inset 4px 0 8px #ffffff38,inset -4px 0 9px #b1ceff30,0 4px 12px #0005;
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.screen.atelier .pixel-yield-control .slider-thumb:before,.pixel-yield-track>.yield-finish-thumb:before,.pixel-yield-sample-lens:before{content:'';position:absolute;left:30%;top:10%;width:7%;height:20%;border-radius:999px;background:linear-gradient(#ffffffbb,#ffffff08);filter:blur(.5px);rotate:16deg}
+.screen.atelier .pixel-yield-control .target-range::-webkit-slider-thumb{width:84px}
+.screen.atelier .pixel-yield-control .target-range::-moz-range-thumb{width:84px}
+.pixel-yield-track>.yield-preview-range::-webkit-slider-thumb{width:84px}
+.pixel-yield-track>.yield-preview-range::-moz-range-thumb{width:84px}
+.pixel-yield-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pixel-yield-mode-options .pixel-yield-choice{justify-content:center;min-height:80px}
+.pixel-yield-settings{scroll-margin-top:24px}
+
+/* The value bubble rides the 84 px lens and clears the glass when it rises on touch. */
+.screen.atelier .pixel-yield-control .slider-bubble{left:max(var(--pixel-bubble-min,42px),calc(42px + (100% - 84px)*var(--fraction)));bottom:calc(100% + var(--pixel-lens-rise) + 10px);z-index:6}
+
+.pixel-yield-focus-options{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 22px}.pixel-yield-focus-options [aria-pressed=true]{border-color:var(--atelier-accent,#d9bf8c);background:#302719}
+
+/* Glass lens geometry. The lens is a capsule that fills the bar at rest and swells on touch: wider,
+   and rising past the bar above and below. Near either end its facing corners open out until they
+   are concentric with the bar's rounded end, so the glass wraps the pill instead of jutting past
+   its curve; the inner side keeps a soft shoulder. --lens-c / --lens-e are the lens centre's
+   distances from the left and right ends of the track (pixel-yield.js). The native range thumb
+   stays 84 px, so dragging and the target bounds are untouched. */
+@property --lens-w{syntax:'<length>';inherits:false;initial-value:84px}
+@property --lens-k{syntax:'<length>';inherits:false;initial-value:0px}
+@property --lens-c{syntax:'<length>';inherits:false;initial-value:42px}
+@property --lens-e{syntax:'<length>';inherits:false;initial-value:42px}
+.screen.atelier .pixel-yield-control,.pixel-yield-track,.pixel-yield-sample{
+ --pixel-lens-rise:min(22px,calc((var(--yield-thumb-scale,1.2) - 1)*80px));
+ --pixel-lens-grow:min(172px,calc(84px + (var(--yield-thumb-scale,1.2) - 1)*180px));
+ --lens-R:calc(var(--pixel-yield-height,112px)/2);
+}
+.pixel-yield-sample{--lens-R:56px}
+.screen.atelier .yield-control.pixel-yield-control .slider-thumb,.pixel-yield-track>.yield-finish-thumb,.pixel-yield-sample-lens{
+ --lens-w:84px;--lens-k:0px;
+ --lens-h:calc(var(--lens-w)/2);
+ --lens-full:calc(var(--lens-R) + var(--lens-k));
+ --lens-a:min(calc(var(--lens-R) - var(--lens-c) + var(--lens-h)),var(--lens-full));
+ --lens-b:min(calc(var(--lens-R) - var(--lens-e) + var(--lens-h)),var(--lens-full));
+ --lens-wl:min(var(--lens-w),calc(var(--lens-c) + var(--lens-h) + var(--lens-k)));
+ --lens-wr:min(var(--lens-w),calc(var(--lens-e) + var(--lens-h) + var(--lens-k)));
+ --lens-rl:max(var(--lens-a),min(var(--lens-h),calc(var(--lens-wr) - max(var(--lens-h),var(--lens-b)))));
+ --lens-rr:max(var(--lens-b),min(var(--lens-h),calc(var(--lens-wl) - max(var(--lens-h),var(--lens-a)))));
+ left:max(calc(var(--lens-c) - var(--lens-h)),calc(-1*var(--lens-k)));right:max(calc(var(--lens-e) - var(--lens-h)),calc(-1*var(--lens-k)));
+ top:calc(-1*var(--lens-k));bottom:calc(-1*var(--lens-k));width:auto;height:auto;transform:none;scale:none;z-index:5;overflow:hidden;pointer-events:none;
+ border-radius:var(--lens-rl) var(--lens-rr) var(--lens-rr) var(--lens-rl)/max(var(--lens-h),var(--lens-rl)) max(var(--lens-h),var(--lens-rr)) max(var(--lens-h),var(--lens-rr)) max(var(--lens-h),var(--lens-rl));
+ transition:--lens-w .34s cubic-bezier(.2,.8,.2,1),--lens-k .28s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+}
+/* Keypad and profile changes glide the resting lens, as the classic thumb does. */
+.screen.atelier .yield-control.pixel-yield-control .slider-thumb{transition:--lens-c .36s cubic-bezier(.18,.85,.25,1.25),--lens-e .36s cubic-bezier(.18,.85,.25,1.25),--lens-w .34s cubic-bezier(.2,.8,.2,1),--lens-k .28s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.screen.atelier .yield-control.pixel-yield-control.engaged .slider-thumb,.pixel-yield-track:has(.yield-preview-range:active)>.yield-finish-thumb{
+ --lens-w:var(--pixel-lens-grow);--lens-k:var(--pixel-lens-rise);width:auto;height:auto;transform:none;
+ box-shadow:inset 0 0 0 1px #ffffff3d,inset 5px 0 11px #ffffff42,inset -5px 0 12px #b1ceff3a,0 10px 26px #0008;
+ transition:--lens-w .2s cubic-bezier(.2,.8,.2,1),--lens-k .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+}
+@media(prefers-reduced-motion:reduce){.screen.atelier .yield-control.pixel-yield-control .slider-thumb,.screen.atelier .yield-control.pixel-yield-control.engaged .slider-thumb,.pixel-yield-track>.yield-finish-thumb,.pixel-yield-sample-lens{transition:none}}
+
+/* The enlarged target weight keeps its lower-right anchor. Near the right end that readout sits directly
+   over the lens and shows the same number, so the value bubble fades out instead of covering it. */
+.screen.atelier .pixel-yield-control .slider-caption output{transition:scale 240ms cubic-bezier(.2,.8,.2,1)}
+.screen.atelier .yield-control.pixel-yield-control.engaged .slider-caption output{translate:none}
+/* filter rather than opacity: the host's press animation drives opacity and would flash the bubble back in. */
+.screen.atelier .yield-control.pixel-yield-control .slider-bubble{filter:opacity(clamp(0,calc((.7 - var(--fraction))*12),1))}
+@media(prefers-reduced-motion:reduce){.screen.atelier .pixel-yield-control .slider-caption output{transition:none}}
+
+.pixel-glass-choices{display:grid;gap:16px;margin:18px 0 24px}.pixel-glass-choices>.pixel-yield-choice{padding:20px}.pixel-glass-choices .pixel-yield-sample{margin-top:6px}
+:is(.pixel-yield-track,.pixel-yield-sample)[data-pixel-glass=bubble]{--pixel-lens-grow:min(188px,calc(96px + (var(--yield-thumb-scale,1.2) - 1)*190px))}
+.screen.atelier .pixel-yield-track[data-pixel-glass=bubble] .slider-thumb,.pixel-yield-track[data-pixel-glass=bubble]>.yield-finish-thumb,.pixel-yield-sample[data-pixel-glass=bubble]>.pixel-yield-sample-lens{--lens-w:96px;border:1.5px solid #fffc;background:radial-gradient(ellipse at 20% 12%,#ffffff40,transparent 45%),linear-gradient(115deg,#ffffff22,transparent 44%,#ffffff0a 66%,#ffffff30);box-shadow:inset 2px 1px 2px #fffc,inset -2px -2px 6px #ffffff40,0 0 16px color-mix(in srgb,var(--atelier-accent,#dfc695) 24%,transparent),0 3px 10px #0004}
+:is(.pixel-yield-track,.pixel-yield-sample)[data-pixel-glass=pane]{--pixel-lens-grow:min(194px,calc(108px + (var(--yield-thumb-scale,1.2) - 1)*190px))}
+.screen.atelier .pixel-yield-track[data-pixel-glass=pane] .slider-thumb,.pixel-yield-track[data-pixel-glass=pane]>.yield-finish-thumb,.pixel-yield-sample[data-pixel-glass=pane]>.pixel-yield-sample-lens{--lens-w:108px;border-color:#fff9;background:linear-gradient(120deg,#ffffff24,transparent 24% 78%,#ffffff15);box-shadow:inset 1px 1px 0 #fff9,inset -1px -1px 0 #ffffff35,0 2px 7px #0003;border-radius:max(22px,var(--lens-a)) max(22px,var(--lens-b)) max(22px,var(--lens-b)) max(22px,var(--lens-a))/max(22px,var(--lens-a)) max(22px,var(--lens-b)) max(22px,var(--lens-b)) max(22px,var(--lens-a))}
+.screen.atelier .yield-control.pixel-yield-control.engaged .pixel-yield-track[data-pixel-glass]:is([data-pixel-glass=bubble],[data-pixel-glass=pane]) .slider-thumb{--lens-w:var(--pixel-lens-grow)}
+
+/* Clear Lens grows uniformly: the same outline, rather than a wider morph. */
+:is(.pixel-yield-track,.pixel-yield-sample)[data-pixel-glass=clear]{--pixel-lens-grow:calc(84px*var(--yield-thumb-scale,1.2));--pixel-lens-rise:calc(var(--pixel-yield-height,112px)*(var(--yield-thumb-scale,1.2) - 1)/2)}
+.screen.atelier .pixel-yield-track[data-pixel-glass=clear] .slider-thumb,.pixel-yield-track[data-pixel-glass=clear]>.yield-finish-thumb,.pixel-yield-sample[data-pixel-glass=clear]>.pixel-yield-sample-lens{
+ --clear-growth:1;
+ --clear-a:min(calc(var(--lens-R) - var(--lens-c) + 42px),var(--lens-R));--clear-b:min(calc(var(--lens-R) - var(--lens-e) + 42px),var(--lens-R));
+ --clear-l:max(var(--clear-a),min(42px,calc(84px - max(42px,var(--clear-b)))));--clear-r:max(var(--clear-b),min(42px,calc(84px - max(42px,var(--clear-a)))));
+ border-radius:calc(var(--clear-l)*var(--clear-growth)) calc(var(--clear-r)*var(--clear-growth)) calc(var(--clear-r)*var(--clear-growth)) calc(var(--clear-l)*var(--clear-growth))/calc(max(42px,var(--clear-l))*var(--clear-growth)) calc(max(42px,var(--clear-r))*var(--clear-growth)) calc(max(42px,var(--clear-r))*var(--clear-growth)) calc(max(42px,var(--clear-l))*var(--clear-growth));
+ transition:--lens-c .36s cubic-bezier(.18,.85,.25,1.25),--lens-e .36s cubic-bezier(.18,.85,.25,1.25),--lens-w .22s cubic-bezier(.2,.8,.2,1),--lens-k .22s cubic-bezier(.2,.8,.2,1),--clear-growth .22s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+}
+@property --clear-growth{syntax:'<number>';inherits:false;initial-value:1}
+.screen.atelier .yield-control.pixel-yield-control.engaged .pixel-yield-track[data-pixel-glass=clear] .slider-thumb,.pixel-yield-track[data-pixel-glass=clear]:has(.yield-preview-range:active)>.yield-finish-thumb{--clear-growth:var(--yield-thumb-scale,1.2);transition:--lens-w .22s cubic-bezier(.2,.8,.2,1),--lens-k .22s cubic-bezier(.2,.8,.2,1),--clear-growth .22s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+/* Independent metal bezel, shared by every glass shape. */
+.screen.atelier .pixel-yield-track[data-pixel-rim=true] .slider-thumb,.pixel-yield-track[data-pixel-rim=true]>.yield-finish-thumb,.pixel-yield-sample[data-pixel-rim=true]>.pixel-yield-sample-lens{border:3px solid var(--atelier-accent,#dfc695);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--atelier-accent,#dfc695) 50%,#fff),inset 2px 1px 3px #ffffff70,inset -2px -2px 5px #0003,0 0 0 1px #17120da8,0 0 14px color-mix(in srgb,var(--atelier-accent,#dfc695) 20%,transparent),0 4px 10px #0006}
+.pixel-glass-rim-toggle{display:flex;align-items:center;gap:14px;margin:24px 0;padding:18px;border:1px solid var(--atelier-border,#74654a);border-radius:16px}.pixel-glass-rim-toggle input{width:24px;height:24px;flex:none}.pixel-glass-rim-toggle strong,.pixel-glass-rim-toggle small{display:block}.pixel-glass-rim-toggle small{margin-top:7px;font-size:14px;line-height:1.5;color:var(--atelier-muted,#b9ad98)}
+@media(prefers-reduced-motion:reduce){.screen.atelier .pixel-yield-track[data-pixel-glass=clear] .slider-thumb,.pixel-yield-track[data-pixel-glass=clear]>.yield-finish-thumb{transition:none}}

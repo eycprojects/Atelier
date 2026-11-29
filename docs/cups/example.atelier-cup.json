@@ -1,0 +1,74 @@
+{
+  "format": "atelier-cup",
+  "version": 1,
+  "id": "cobalt-morning",
+  "name": "Cobalt morning",
+  "maker": "Your cup",
+  "description": "A rounded cobalt ceramic espresso cup.",
+  "units": "mm",
+  "capacityMl": 120,
+  "geometry": {
+    "outerProfile": [
+      [
+        22,
+        0
+      ],
+      [
+        26,
+        5
+      ],
+      [
+        31,
+        20
+      ],
+      [
+        33,
+        42
+      ],
+      [
+        32,
+        60
+      ]
+    ],
+    "innerProfile": [
+      [
+        20,
+        6
+      ],
+      [
+        25,
+        12
+      ],
+      [
+        29,
+        24
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        29,
+        60
+      ]
+    ],
+    "handle": {
+      "enabled": false,
+      "widthMm": 20,
+      "heightMm": 32,
+      "tubeRadiusMm": 3,
+      "centerHeightMm": 33
+    }
+  },
+  "material": {
+    "type": "ceramic",
+    "color": "#244c88",
+    "interiorColor": "#e8ddca",
+    "roughness": 0.24,
+    "glaze": {
+      "type": "speckle",
+      "color": "#c8d9ea",
+      "amount": 0.22
+    }
+  }
+}
