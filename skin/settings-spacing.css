@@ -1,0 +1,156 @@
+/* Settings content only. The native header and specialised picker overlays own their layouts. */
+.atelier-settings .settings-content{container-type:inline-size;container-name:atelier-settings-content;scroll-padding-block:24px}
+.atelier-settings .settings-panel{min-width:0}
+.atelier-settings .settings-sidebar{padding:16px 14px 26px}
+.atelier-settings .settings-nav-group>summary{min-height:46px;padding:9px 14px;line-height:1.35}
+.atelier-settings .settings-nav-button{min-height:48px;padding:13px 14px;line-height:1.35;overflow-wrap:anywhere}
+.atelier-settings .settings-panel-heading{margin-bottom:26px}
+
+/* Migrated appearance sections retain their listeners, but now have the same inset as native cards. */
+.atelier-settings .settings-panel>:is(.motion-group,.motion-settings,.recipe-colour-settings){padding:22px;margin:0 0 24px;border:1px solid #493d2a;border-radius:20px;min-width:0}
+.atelier-settings :is(.motion-group,.recipe-colour-settings)>:is(h3,h4){margin:0 0 10px;line-height:1.35}
+.atelier-settings :is(.motion-group,.recipe-colour-settings)>p{margin:0 0 18px;line-height:1.55}
+.atelier-settings .motion-settings{gap:22px}
+.atelier-settings .motion-picks{gap:12px}
+.atelier-settings .motion-pick{padding:14px;min-height:78px}
+.atelier-settings .recipe-colour-grid{gap:12px;margin-top:18px}
+.atelier-settings .recipe-colour-grid label{padding:14px;gap:12px;line-height:1.4;min-height:64px}
+.atelier-settings :is(.recipe-preset-card,.brew-preset-card){padding:14px;gap:12px}
+.atelier-settings .brew-style-options{gap:12px;margin-top:18px}
+.atelier-settings .brew-style-options button{padding:16px 14px;min-height:100px}
+.atelier-settings .finish-options{gap:14px}
+.atelier-settings .finish-options label{padding:16px;gap:12px;min-width:0;line-height:1.4}
+.atelier-settings .finish-options input[type=radio]{width:18px;height:18px;flex:0 0 18px;margin:0}
+.atelier-settings :is(.brew-animation-option,.animate-shot-option){min-height:48px;gap:12px;line-height:1.45}
+.atelier-settings .settings-panel .sheet-text-button{min-height:48px;padding:12px 14px;line-height:1.35;white-space:normal}
+.atelier-settings :is(.particle-amount,.particle-size){gap:14px;margin-top:20px}
+.atelier-settings :is(.particle-amount,.particle-size)>div{gap:6px;padding:5px}
+.atelier-settings :is(.particle-amount,.particle-size) button{padding:11px 14px;min-height:46px}
+.atelier-settings .particle-colours{gap:10px;margin-top:18px}
+.atelier-settings .motion-group[data-settings-section] .particle-colours button,
+.atelier-settings .motion-group[data-settings-section] .particle-custom{min-height:46px;padding:10px 14px;gap:8px}
+
+/* Ordinary fields and actions: room for text at 125%, without changing sliders, swatches or switches. */
+.atelier-settings .settings-field input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),
+.atelier-settings .settings-field select{height:auto;min-height:52px;padding:12px 14px;line-height:1.35}
+.atelier-settings .settings-field select{padding-right:52px}
+.atelier-settings .settings-field{gap:12px}
+.atelier-settings .settings-field>span,.atelier-settings .settings-field small{overflow-wrap:anywhere}
+.atelier-settings .settings-field.is-toggle{padding:15px;gap:12px;min-height:58px}
+.atelier-settings .settings-card-footer{padding-top:20px;margin-top:24px;gap:12px}
+.atelier-settings :is(.settings-action,.settings-save,.settings-revert){min-height:48px;padding:12px 18px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.atelier-settings .settings-information{column-gap:22px}
+.atelier-settings .settings-weekdays{gap:10px}
+.atelier-settings .settings-weekdays label{padding:12px 14px;min-height:46px}
+
+/* Local galleries and their labels keep a modest card inset; illustration internals are unchanged. */
+.atelier-settings .clock-style-options{gap:16px}
+.atelier-settings .clock-style-options>button{padding:16px}
+.atelier-settings .quote-animation-choice{padding:14px;gap:10px;min-height:68px}
+.atelier-settings .shot-visual-choice{padding:16px}
+.atelier-settings :is(.shot-visual-preset,.shot-summary-animation-choice,.shot-summary-colour){padding:11px 14px;min-height:46px}
+.atelier-settings .service-order-row{padding:18px}
+.atelier-settings .service-order-heading{gap:12px;flex-wrap:wrap}
+.atelier-settings .service-order-heading>strong{min-width:0;overflow-wrap:anywhere}
+.atelier-settings .service-order-heading>span{min-width:0}
+.atelier-settings .service-colour-presets{gap:10px;flex-wrap:wrap;margin:18px 0}
+.atelier-settings .service-colour-presets button{padding:11px 14px;min-height:46px}
+.atelier-settings .service-colours{gap:16px}
+.atelier-settings .service-colours label{gap:10px;line-height:1.4;min-width:0}
+.atelier-settings .service-purge-option{padding-block:14px;gap:12px;line-height:1.45}
+.atelier-settings .support-editor-tools{gap:10px}
+.atelier-settings .support-editor-tools button{min-height:44px;padding:10px 14px!important;font-size:14px!important}
+.atelier-settings .settings-content .local-key-row{gap:18px;padding-block:18px}
+.atelier-settings .support-guide-chapter>summary{padding:18px;min-height:64px}
+.atelier-settings .cup-collection-fields input{min-height:50px;padding:12px}
+
+/* Match the available panel width, rather than squeezing three columns beside the sidebar. */
+@container atelier-settings-content (max-width:620px){
+ .atelier-settings .settings-field-grid,.atelier-settings .settings-overview-grid{grid-template-columns:1fr}
+ .atelier-settings :is(.recipe-preset-options,.brew-preset-options,.brew-style-options,.clock-style-options){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atelier-settings .motion-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atelier-settings .recipe-colour-grid{grid-template-columns:1fr}
+ .atelier-settings .service-colours{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atelier-settings :is(.sleep-setting-options,.quote-settings-grid,.quote-style-options){grid-template-columns:1fr}
+ .atelier-settings .settings-content .local-key-row{grid-template-columns:minmax(0,1fr) 70px;gap:12px}
+ .atelier-settings .local-key-row>.settings-action{grid-column:1/-1;justify-self:start}
+}
+@container atelier-settings-content (max-width:390px){
+ .atelier-settings :is(.recipe-preset-options,.brew-preset-options,.clock-style-options,.motion-picks,.finish-options){grid-template-columns:1fr}
+ .atelier-settings .motion-settings{grid-template-columns:1fr}
+ .atelier-settings .settings-panel>:is(.motion-group,.motion-settings,.recipe-colour-settings){padding:18px}
+ .atelier-settings .settings-card{padding:18px}
+ .atelier-settings .settings-card-footer>*{max-width:100%}
+ .atelier-settings .settings-card-footer>.settings-result{min-width:0;flex-basis:100%}
+ .atelier-settings :is(.particle-amount,.particle-size)>div{width:100%;flex-wrap:wrap}
+ .atelier-settings :is(.particle-amount,.particle-size) button{flex:1;padding-inline:10px}
+ .atelier-settings .service-order-heading>span{flex-basis:100%;order:2}
+ .atelier-settings .service-order-heading>span:empty{display:none}
+ .atelier-settings .service-order-heading>strong{flex:1}
+ .atelier-settings [data-settings-panel=sleep-clock]>.settings-panel-heading{grid-template-columns:minmax(0,1fr)}
+ .atelier-settings [data-settings-panel=sleep-clock]>.settings-panel-heading>[data-preview-clock]{grid-column:1;grid-row:auto;justify-self:end}
+ .atelier-settings .quote-settings-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .atelier-settings .quote-toggle{white-space:normal}
+}
+@media(max-width:680px){
+ .atelier-settings .settings-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(132px,28%) minmax(0,1fr)}
+ .atelier-settings .settings-sidebar{padding:10px 16px 14px;border-right:0;border-bottom:1px solid #3d3427;min-height:0}
+ .atelier-settings .settings-nav-group>summary{font-size:12px;letter-spacing:.8px}
+ .atelier-settings .settings-nav-button{padding:12px 14px;min-height:48px}
+ .atelier-settings .settings-content{padding:22px 18px 30px;min-height:0}
+ .atelier-settings .settings-panel-heading{margin-bottom:24px}
+}
+
+/* Related local sheets opened from Settings keep generous hit areas as well. */
+.profile-editor :is(.editor-steps-header,.step-title-row)>button,
+.profile-editor .step-title-row>div>button{min-width:44px;min-height:44px;padding:10px 14px}
+.profile-editor .editor-step{padding:16px}
+.profile-editor .editor-step-fields{padding:20px}
+.profile-editor .recipe-editor-tabs button{min-height:48px;padding:10px 14px}
+.profile-editor .editor-advanced>summary{min-height:46px;padding:12px 4px;line-height:1.4}
+.profile-editor .recipe-script-step{padding:18px}
+.profile-editor .recipe-metadata-fields{padding:22px}
+.profile-editor label>input:not([type=file]),.profile-editor label>select,.profile-editor label>textarea{min-height:50px;padding:12px 14px;line-height:1.4}
+.profile-editor .recipe-number-stepper{grid-template-columns:44px minmax(0,1fr) 44px}
+.profile-editor .recipe-number-stepper button{min-height:48px}
+.profile-editor .sheet-text-button{min-height:48px;padding:12px 14px;white-space:normal}
+.cup-editor .cup-editor-row{padding:16px 14px}
+.cup-editor .cup-editor-fields input{min-height:50px;padding:12px}
+.cup-editor .cup-editor-moves [data-cup-move],.cup-editor .cup-drag-handle{width:44px;min-width:44px;min-height:44px}
+.device-sheet .device-row{padding:18px;gap:18px}
+.device-sheet .device-choice{min-height:48px;padding:12px 16px}
+/* Tablet's narrow layout makes these headers relative; discard the old sticky offset. */
+@media(max-width:760px){
+ .selection-sheet:is(.profile-editor,.device-sheet,.cup-picker,.cup-editor)>.sheet-header{top:0}
+}
+@media(max-width:600px){
+ .profile-editor .editor-step-fields,.profile-editor .recipe-metadata-fields{padding:16px}
+ .profile-editor .recipe-cards-panel .step-field-grid{grid-template-columns:1fr}
+ .profile-editor .profile-basics{grid-template-columns:1fr}
+ .profile-editor .editor-name{grid-column:auto}
+ .profile-editor .recipe-editor-tabs button{padding-inline:10px}
+ .profile-editor .recipe-script-panel{grid-template-columns:1fr}
+ .profile-editor .recipe-metadata-fields{grid-template-columns:1fr}
+ .profile-editor .editor-footer{gap:10px}
+ .profile-editor .editor-footer button{flex-basis:100%;min-width:0}
+ .cup-editor .cup-editor-row{padding:14px 10px;gap:8px}
+ .cup-editor .cup-editor-image{flex-basis:42px;width:42px}
+ .cup-editor .cup-editor-image img{width:42px}
+ .device-sheet .device-row{padding:16px;align-items:flex-start;flex-wrap:wrap}
+ .device-sheet .device-choice{margin-left:auto}
+}
+
+/* Give the dropdown indicator its own space. The underlying native select still owns interaction. */
+:is(.selection-sheet,.maintenance-confirm) select:not([multiple]):not([size]),
+:is(.selection-sheet,.maintenance-confirm) select[size="1"]:not([multiple]){
+ appearance:none;-webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%23d7bd86' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-size:20px 20px;background-position:right 18px center;
+ box-sizing:border-box;min-height:52px;min-width:0;padding-inline-start:16px;padding-inline-end:52px;
+ text-overflow:ellipsis;
+}
+:is(.selection-sheet,.maintenance-confirm) select:not([multiple]):dir(rtl){background-position:left 18px center}
+@media(forced-colors:active){
+ :is(.selection-sheet,.maintenance-confirm) select:not([multiple]):not([size]),
+ :is(.selection-sheet,.maintenance-confirm) select[size="1"]:not([multiple]){appearance:auto;-webkit-appearance:auto;background-image:none;padding-inline-end:20px}
+}

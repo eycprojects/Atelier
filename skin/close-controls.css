@@ -1,0 +1,21 @@
+/* One icon size and touch target, without replacing any close/dismiss behaviour. */
+:root button.atelier-close-icon[data-atelier-close=icon]{display:grid;place-items:center;box-sizing:border-box;width:52px;height:52px;min-width:52px;min-height:52px;max-width:52px;max-height:52px;flex:0 0 52px;padding:0;margin-block:0;border:1px solid var(--atelier-close-outline,#74654a);border-radius:50%;background:var(--atelier-close-fill,#211b12);color:var(--atelier-close-ink,#e8d3a8);line-height:1;cursor:pointer;touch-action:manipulation}
+:root button.atelier-close-icon[data-atelier-close=icon]>svg{display:block;flex:none;width:26px;height:26px;pointer-events:none}
+:root button.atelier-close-label[data-atelier-close=label]{min-height:52px;min-width:52px;touch-action:manipulation}
+:root [data-atelier-close][hidden]{display:none!important}
+:root button.atelier-close-icon[data-atelier-close=icon]:focus-visible{outline:2px solid #efd9ad;outline-offset:3px}
+:root button.atelier-close-icon[data-atelier-close=icon]:disabled{cursor:default}
+.selection-sheet>.sheet-header>div,.colour-wheel-header>div{min-width:0}
+.completion-message-dismiss{--atelier-close-outline:var(--completion-message-outline,#74654a);--atelier-close-fill:transparent;--atelier-close-ink:var(--completion-message-text,#e8d3a8)}
+.completion-message-card[data-presentation=inline] .completion-message-dismiss{--atelier-close-outline:transparent;opacity:.8}
+.completion-message-slot[data-mode=inline][data-location=machine]{height:52px}
+.completion-message-card[data-presentation=inline]{height:52px;min-height:52px}
+.shot-summary-dismiss{--atelier-close-outline:transparent;--atelier-close-fill:transparent;--atelier-close-ink:var(--summary-colour,#d7bd86)}
+.shot-summary-card:has(.shot-summary-dismiss:not([hidden]))>.shot-summary-eyebrow,.shot-summary-card:has(.shot-summary-dismiss:not([hidden]))>.shot-summary-recipe{padding-right:48px}
+/* The narrow tablet rules make sheet headers relative; their old sticky offset must not lift the close target against the rim. */
+@media(max-width:760px){.selection-sheet:not(.atelier-settings) .sheet-header{top:0}}
+/* Touch controls must not invoke Android text selection on a long press. */
+.screen [data-brew],.screen [data-brew] *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.screen [data-brew] .play{flex-shrink:0;margin-right:4px}
+.screen [data-brew]:not(.running):not([aria-busy=true]) .play{border-top-width:9px;border-bottom-width:9px;border-left-width:13px}
+.screen [data-brew].running .play{width:13px;height:13px}

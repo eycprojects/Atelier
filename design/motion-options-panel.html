@@ -1,0 +1,66 @@
+<section class="motion-lab" aria-label="Compare finishing animations">
+ <div class="motion-group" data-settings-section="machine-glow">
+  <h3>Glow behind the machine</h3>
+  <p>Choose a movement, then make the light your own.</p>
+  <div class="motion-picks" role="group" aria-label="Machine glow options">
+   <button class="motion-pick" data-glow-choice="cool" aria-pressed="true"><b>G1</b><span>Cool halo</span></button>
+   <button class="motion-pick" data-glow-choice="warm" aria-pressed="false"><b>G2</b><span>Warm bloom</span></button>
+   <button class="motion-pick" data-glow-choice="studio" aria-pressed="false"><b>G3</b><span>Studio sweep</span></button>
+   <button class="motion-pick" data-glow-choice="orbit" aria-pressed="false"><b>G4</b><span>Orbit aura</span></button>
+   <button class="motion-pick" data-glow-choice="current" aria-pressed="false"><b>G5</b><span>Light current</span></button>
+   <button class="motion-pick" data-glow-choice="rising" aria-pressed="false"><b>G6</b><span>Rising warmth</span></button>
+   <button class="motion-pick" data-glow-choice="amoeba" aria-pressed="false"><b>G7 <span class="new-tag">NEW</span></b><span>Organic aura</span></button>
+   <button class="motion-pick" data-glow-choice="spotlight" aria-pressed="false"><b>G8 <span class="new-tag">NEW</span></b><span>Spotlight</span></button>
+   <button class="motion-pick" data-glow-choice="morning" aria-pressed="false"><b>G9 <span class="new-tag">NEW</span></b><span>Morning ray</span></button>
+  </div>
+  <div class="particle-colours" role="group" aria-label="Machine glow colour">
+   <span class="particle-colour-title">Glow colour</span>
+   <button data-glow-preset="#d9bf8c" aria-pressed="false" style="--swatch:#d9bf8c"><i></i>Champagne</button>
+   <button data-glow-preset="#e2f8ff" aria-pressed="false" style="--swatch:#e2f8ff"><i></i>Pearl</button>
+   <label class="particle-custom">Custom<input type="color" value="#5ea9c7" data-glow-colour aria-label="Custom machine glow colour"></label>
+   <button data-glow-original>Original tint</button>
+  </div>
+ </div>
+ <div class="motion-group recipe-motion-group" data-settings-section="recipe-buttons">
+  <h3>Recipe-button animation</h3>
+  <p>A small celebration on selection, with a quieter moment while idle.</p><div class="recipe-demo-wrap"><div class="recipe-animation-demo favourite-profile" data-recipe-demo aria-hidden="true"><span>Selected recipe</span></div><small>Live preview</small></div>
+  <div class="motion-picks" role="group" aria-label="Recipe animation options">
+   <button class="motion-pick" data-recipe-choice="dust" aria-pressed="true"><b>PARTICLES</b><span>Dust drift</span></button>
+   <button class="motion-pick" data-recipe-choice="trail" aria-pressed="false"><b>PARTICLES</b><span>Micro trail</span></button>
+   <button class="motion-pick" data-recipe-choice="twinkle" aria-pressed="false"><b>PARTICLES</b><span>Fine twinkle</span></button>
+   <button class="motion-pick" data-recipe-choice="fireflies" aria-pressed="false"><b>PARTICLES</b><span>Firefly drift</span></button>
+   <button class="motion-pick" data-recipe-choice="embers" aria-pressed="false"><b>PARTICLES</b><span>Rising embers</span></button>
+   <button class="motion-pick" data-recipe-choice="constellation" aria-pressed="false"><b>PARTICLES</b><span>Constellation</span></button>
+   <button class="motion-pick" data-recipe-choice="comet" aria-pressed="false"><b>PARTICLES</b><span>Comet pass</span></button>
+   <button class="motion-pick" data-recipe-choice="ripple" aria-pressed="false"><b>PARTICLES</b><span>Ripple dust</span></button>
+   <button class="motion-pick" data-recipe-choice="edge-shimmer" aria-pressed="false"><b>PARTICLES</b><span>Edge shimmer</span></button>
+   <button class="motion-pick" data-recipe-choice="pixel-shimmer" aria-pressed="false"><b>PIXELS</b><span>Pixel shimmer</span></button>
+   <button class="motion-pick" data-recipe-choice="fine-glint" aria-pressed="false"><b>FINISH</b><span>Fine glint</span></button>
+   <button class="motion-pick" data-recipe-choice="warm-pulse" aria-pressed="false"><b>FINISH</b><span>Warm pulse</span></button>
+   <button class="motion-pick" data-recipe-choice="light-sweep" aria-pressed="false"><b>FINISH</b><span>Light sweep</span></button>
+  </div>
+  <div class="particle-amount" role="group" aria-label="Particle amount"><span>Particle amount</span><div><button data-particle-amount="1" aria-pressed="false">Low</button><button data-particle-amount="3" aria-pressed="true">Medium</button><button data-particle-amount="6" aria-pressed="false">High</button></div></div>
+  <div class="particle-size" role="group" aria-label="Particle size"><span>Particle size</span><div><button data-particle-size="small" aria-pressed="false">Small</button><button data-particle-size="medium" aria-pressed="true">Medium</button><button data-particle-size="large" aria-pressed="false">Large</button></div></div>
+  <div class="particle-colours" role="group" aria-label="Particle colour">
+   <span class="particle-colour-title">Particle colour</span>
+   <button data-particle-preset="#f0d39a" aria-pressed="true" style="--swatch:#f0d39a"><i></i>Champagne</button>
+   <button data-particle-preset="#e2f8ff" aria-pressed="false" style="--swatch:#e2f8ff"><i></i>Pearl</button>
+   <button data-particle-preset="#86dce9" aria-pressed="false" style="--swatch:#86dce9"><i></i>Ice</button>
+   <label class="particle-custom">Custom<input type="color" value="#f0d39a" data-particle-colour aria-label="Custom particle colour"></label>
+  </div>
+ </div>
+ <div class="motion-settings" data-settings-section="machine-glow" aria-label="Glow settings">
+  <span class="motion-settings-label">Glow settings</span>
+  <label><span class="setting-title"><span>Brightness</span><output>100%</output></span><input type="range" min="0" max="500" step="5" value="100" data-glow-setting="brightness" aria-label="Glow brightness"></label>
+  <label><span class="setting-title"><span>Drift amount</span><output>100%</output></span><input type="range" min="0" max="400" step="5" value="100" data-glow-setting="movement" aria-label="Glow drift amount"></label>
+  <label><span class="setting-title"><span>Speed</span><output>1×</output></span><input type="range" min="0.1" max="5" step="0.1" value="1" data-glow-setting="speed" aria-label="Glow speed"></label>
+ </div>
+ <div class="brew-finish-comparison" data-settings-section="brew-button">
+  <div><h3>Three finishes for Start brewing</h3><p>Try a colour and motion. Shape, colours, and animation are editable in Settings.</p></div>
+  <div class="brew-preset-options" role="group" aria-label="Compare brew button finishes">
+   <button class="brew-preset-card" data-brew-preset="champagne" aria-pressed="false"><i class="brew-preset-swatch champagne">Champagne</i><span>Fine glint</span></button>
+   <button class="brew-preset-card" data-brew-preset="copper" aria-pressed="false"><i class="brew-preset-swatch copper">Copper</i><span>Warm pulse</span></button>
+   <button class="brew-preset-card" data-brew-preset="glacier" aria-pressed="false"><i class="brew-preset-swatch glacier">Glacier</i><span>Light sweep</span></button>
+  </div>
+ </div>
+</section>

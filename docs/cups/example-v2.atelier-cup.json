@@ -1,0 +1,84 @@
+{
+  "format": "atelier-cup",
+  "version": 2,
+  "id": "cobalt-morning",
+  "name": "Cobalt morning",
+  "maker": "Your cup",
+  "description": "Photo-inspired faceted cobalt cup; simplified circular interior.",
+  "units": "mm",
+  "capacityMl": 120,
+  "geometry": {
+    "outerProfile": [
+      [
+        22,
+        0
+      ],
+      [
+        26,
+        5
+      ],
+      [
+        31,
+        20
+      ],
+      [
+        33,
+        42
+      ],
+      [
+        32,
+        60
+      ]
+    ],
+    "innerProfile": [
+      [
+        18,
+        6
+      ],
+      [
+        22,
+        12
+      ],
+      [
+        26,
+        24
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        29,
+        60
+      ]
+    ],
+    "handle": {
+      "enabled": false,
+      "widthMm": 20,
+      "heightMm": 32,
+      "tubeRadiusMm": 3,
+      "centerHeightMm": 33
+    },
+    "shape": {
+      "type": "rounded-polygon",
+      "sides": 8,
+      "roundness": 0.35,
+      "depthRatio": 0.85,
+      "rotationDeg": 0,
+      "roundRimMm": 4,
+      "roundBaseMm": 2
+    }
+  },
+  "material": {
+    "type": "ceramic",
+    "color": "#244c88",
+    "interiorColor": "#e8ddca",
+    "roughness": 0.24,
+    "glaze": {
+      "type": "speckle",
+      "color": "#c8d9ea",
+      "amount": 0.22
+    }
+  },
+  "recommendedFillMl": 60
+}
