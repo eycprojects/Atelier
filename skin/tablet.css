@@ -34,3 +34,10 @@ html,body{overscroll-behavior:none;overflow-x:hidden}.screen.atelier{overscroll-
 .screen .balanced-footer>.statusline{grid-column:1;grid-row:2;align-self:start}
 .screen .balanced-footer>.brew-actions{grid-column:2;grid-row:1/3;align-self:center;align-items:center}
 @media(max-width:800px){.screen.atelier .controls.balanced-footer{grid-template-columns:minmax(0,1fr);row-gap:12px}.screen .balanced-footer>.brew-actions{grid-column:1;grid-row:2}.screen .balanced-footer>.statusline{grid-row:3}}
+
+.decaid-navigation > .support-issue-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+}

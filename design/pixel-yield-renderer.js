@@ -3,7 +3,7 @@
 // Raster-backed room/sprite canvases removed long canvas Paint spikes in tablet traces.
 // Keep the display and refraction canvases accelerated: refraction copies the display
 // each frame, so a software backing store there could force GPU readbacks.
-// One art pixel is 2 CSS px, so it lands on whole device pixels at DPR 1, 1.5, 2 and 3.
+// Full-size artwork uses 2 CSS px per art pixel. Short tracks fit at least 48 rows.
 // Rooms are authored on 56 rows: a 96 px bar crops the top 8 rows, a 128 px bar reveals 8 more.
 const PX = 2, ROWS = 56, TOP = 8, FLOOR = 54, GRAMS = 72, STILL_T = 1.5;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -459,7 +459,7 @@ const DECOR = [
 const LENS = 84;                          // CSS px: the resting glass and the native range thumb (pixel-yield.css)
 function layout(m) {
   const tw = m.sizeHint?.width??m.track.clientWidth, th = LENS, W = m.w;
-  const lens = p => (th / 2 + (tw - th) * p) / PX;       // lens centre in art pixels
+  const lens = p => (th / 2 + (tw - th) * p) / m.pixelSize;       // lens centre in art pixels
   // The profile's baseline sits at the brewing beat, independent of slider range.
   const at = story => story <= .585 ? story / .585 * m.anchor : m.anchor + (story - .585) / .415 * (1 - m.anchor);
   // Composition: barista and Decent are framed as one subject on the lens centre. The head starts
@@ -470,7 +470,7 @@ function layout(m) {
   const pour = seat - mx >= 83 ? mx + 37 : null;         // kettle and V60 only where the counter has room
   const ww = clamp(Math.round(W * .2), 30, 56), wx = Math.max(6, winRoot - (ww >> 1) + 2);
   return {
-    W, lens, winRoot, prepRoot, brewRoot, seat, gx, mx, pour, centre, lensHalf: th / PX / 2, win: {x: wx, w: ww}, cx0: gx - 24, cx1: pour ? mx + 65 : mx + 35,
+    W, lens, winRoot, prepRoot, brewRoot, seat, gx, mx, pour, centre, lensHalf: th / m.pixelSize / 2, win: {x: wx, w: ww}, cx0: gx - 24, cx1: pour ? mx + 65 : mx + 35,
     arch: i => 10 + Math.round(8 * (1 - Math.sqrt(Math.max(0, 1 - ((i + .5 - ww / 2) / (ww / 2)) ** 2)))),
     pendants: [gx + 6, mx + 44], lampX: seat + 18
   };
@@ -488,10 +488,16 @@ function paintRoom(m) {
   chairBack(d, L, sc);
 }
 function size(m) {
-  const w = Math.max(60, Math.ceil((m.sizeHint?.width??m.track.clientWidth) / PX)), h = Math.max(30, Math.round((m.sizeHint?.height??m.track.clientHeight) / PX));
-  if (w === m.w && h === m.h && m.L) return;
-  const widthChanged = w !== m.w, old = m.L;
-  m.w = w; m.h = h; m.canvas.width = w; m.canvas.height = h; m.canvas.style.width = w * PX + 'px'; m.canvas.style.height = h * PX + 'px';
+  const width = m.sizeHint?.width ?? m.track.clientWidth;
+  const height = m.sizeHint?.height ?? m.track.clientHeight;
+  // Preserve the scene and floor in a compact tablet bar. The browser keeps
+  // the artwork pixelated when it maps these art rows to the track's CSS box.
+  const pixelSize = Math.min(PX, Math.max(1, height / 48));
+  const w = Math.max(60, Math.ceil(width / pixelSize)), h = Math.max(1, Math.round(height / pixelSize));
+  if (w === m.w && h === m.h && m.pixelSize === pixelSize && m.L) return;
+  const widthChanged = w !== m.w || m.pixelSize !== pixelSize, old = m.L;
+  m.pixelSize = pixelSize; m.w = w; m.h = h; m.canvas.width = w; m.canvas.height = h;
+  m.canvas.style.width = w * pixelSize + 'px'; m.canvas.style.height = h * pixelSize + 'px';
   m.ctx = m.canvas.getContext('2d'); m.ctx.imageSmoothingEnabled = false;
   if (widthChanged || !old) { m.L = layout(m); paintRoom(m); m.x = old && m.x !== null ? m.x * m.L.W / old.W : null; m.dog.x = old && m.dog.x !== null ? clamp(m.dog.x * m.L.W / old.W, DOG_EDGE, m.L.W - DOG_EDGE) : null; }
 }
@@ -762,8 +768,8 @@ function focusOutside(m){
  // Follow the visible lens exactly: its box and its four corner radii, through touch growth and
  // the reshaping at the bar ends. Parent dialog transforms cancel in the box ratios.
  const lens=m.thumb.getBoundingClientRect(),track=m.track.getBoundingClientRect(),style=getComputedStyle(m.thumb);
- const sx=track.width?m.w/track.width:1/PX,sy=track.height?m.h/track.height:1/PX;
- const corner=name=>{const [x,y=x]=style[name].split(' ').map(parseFloat);return {x:(x||0)/PX,y:(y||0)/PX};};
+ const sx=track.width?m.w/track.width:1/m.pixelSize,sy=track.height?m.h/track.height:1/m.pixelSize;
+ const corner=name=>{const [x,y=x]=style[name].split(' ').map(parseFloat);return {x:(x||0)*sx,y:(y||0)*sy};};
  g.save();g.setTransform(1,0,0,1,0,0);g.filter='blur(1px)';g.drawImage(copy,0,0);g.filter='none';
  g.beginPath();g.roundRect((lens.left-track.left)*sx,(lens.top-track.top)*sy,lens.width*sx,lens.height*sy,['borderTopLeftRadius','borderTopRightRadius','borderBottomRightRadius','borderBottomLeftRadius'].map(corner));
  g.clip();g.clearRect(0,0,m.w,m.h);g.imageSmoothingEnabled=false;g.drawImage(copy,0,0);g.restore();
@@ -778,7 +784,7 @@ function create(track,thumb,canvas,index=0){
   setOutsideFocus(value){m.outsideFocus=value==='blur'?'blur':'clear'},
   scene(index){if(index===m.index)return;m.index=clamp(index,0,2);m.L=null;m.x=null;m.hands=null;m.dog.x=null;},
   render(dt=0,time=0){size(m);step(m,dt);paint(m,reduce.matches?STILL_T:time,dt)},
-  getState(){return {outsideFocus:m.outsideFocus,scene:m.index,progress:m.rawP,storyProgress:m.p,anchor:m.anchor,lensCentre:m.L?.lens(m.rawP),brewCentre:m.L?m.L.centre:null,phase:m.phase,pose:m.pose,pixelSize:PX,width:m.w,height:m.h}}
+  getState(){return {outsideFocus:m.outsideFocus,scene:m.index,progress:m.rawP,storyProgress:m.p,anchor:m.anchor,lensCentre:m.L?.lens(m.rawP),brewCentre:m.L?m.L.centre:null,phase:m.phase,pose:m.pose,pixelSize:m.pixelSize??PX,width:m.w,height:m.h}}
  };
 }
 window.decaidPixelYieldRenderer={create};

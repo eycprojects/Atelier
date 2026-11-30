@@ -4,9 +4,10 @@ Atelier is a landscape tablet skin for Decent Espresso machines running Decaid. 
 
 ## Install on your tablet
 
-1. **[Download the Atelier skin ZIP from the latest release](https://github.com/eycprojects/Atelier/releases/latest).** Under **Assets**, choose the versioned `atelier-0.9.88.zip` file and keep it zipped. GitHub’s **Source code** archives are for developers.
-2. In Decaid, open **Skins → Skin actions ⚙ → Install skin → ZIP file** and select the downloaded file.
-3. When **Active Skin** shows Atelier, tap **Go to skin**.
+1. **[Download the Atelier skin ZIP from the latest release](https://github.com/eycprojects/Atelier/releases/latest).** Under **Assets**, choose the file named `atelier-<version>.zip` and keep it zipped. GitHub’s **Source code** archives are for developers.
+2. Already in a skin? On Android, use the system Back gesture or button to reach the dashboard. [Decent’s dashboard guide](https://decentespresso.com/docs/how_to_get_back_to_the_dashboard_in_decaid) shows the steps for each platform.
+3. From the dashboard, open **Skins → Skin actions ⚙ → Install skin → ZIP file** and select the downloaded file.
+4. When **Active Skin** shows Atelier, tap **Go to skin**.
 
 Already using Atelier? **Settings → Overview → Switch skin** takes you back to the Decaid dashboard to install an update. [Full installation and update guide](docs/install.md)
 

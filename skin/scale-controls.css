@@ -15,3 +15,11 @@
 
 .screen.atelier .ritual-number{padding-bottom:52px;box-sizing:border-box}.yield-context{min-width:0;margin-top:10px;padding-bottom:18px}.screen.atelier .yield-context>.yield-note{margin:0;line-height:1.5}.screen.atelier .yield-context>.statusline{margin-top:8px;line-height:1.5}.yield-context>.statusline[hidden]{display:none!important}.screen.atelier .ritual-number.has-shot-visual>.yield-context{grid-column:1/-1;grid-row:4}.screen.atelier .ritual-number.has-shot-visual.has-missing-weight>.yield-context{grid-row:5}.screen.atelier .controls.balanced-footer{grid-template-rows:auto;align-items:center}.screen .balanced-footer>.brew-actions{grid-row:1;align-self:center}.screen .balanced-footer>.shot-summary-side{align-self:center}@media(max-width:800px){.screen .balanced-footer>.brew-actions{grid-row:2}.screen.atelier .ritual-number{padding-bottom:28px}}
 .screen.atelier .ritual-number{padding-bottom:0;min-height:0}.screen.atelier .ritual-number>strong{margin-bottom:12px}.screen.atelier .ritual-number>.yield-control{margin-top:8px}.screen.atelier .ritual-number>.weight-connect-prompt{margin-bottom:6px}.yield-context{padding-bottom:24px}
+
+/* Narrow windows stack the shot visual between the weight and the slider. */
+@media (max-width: 500px) {
+  .screen.atelier .ritual-number.has-shot-visual > .yield-context { grid-row: 5; }
+  .screen.atelier .ritual-number.has-shot-visual.has-missing-weight > .shot-visual { grid-row: 4; }
+  .screen.atelier .ritual-number.has-shot-visual.has-missing-weight > .yield-control { grid-row: 5; }
+  .screen.atelier .ritual-number.has-shot-visual.has-missing-weight > .yield-context { grid-row: 6; }
+}

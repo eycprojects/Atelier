@@ -13,6 +13,12 @@
  const camera=screen.querySelector('.camera-option'),cameraSettings=document.createElement('section');cameraSettings.className='camera-setting';cameraSettings.append(camera);appearanceDialog.querySelector('.sheet-body').prepend(cameraSettings);screen.querySelector('.machine-tools').remove();
  const navigation=document.createElement('section');navigation.className='decaid-navigation';navigation.setAttribute('aria-label','Decaid navigation');
  navigation.innerHTML='<h4>Decaid</h4><p>Leave Atelier to change skins or open the app’s settings.</p><div class="decaid-navigation-actions"><button type="button" data-decaid-exit="skins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span><strong>Switch skin</strong><small>Dashboard → Skins</small></span><b aria-hidden="true">↗</b></button><button type="button" data-decaid-exit="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a5 5 0 0 0-6.2 6.2L3 18a2.1 2.1 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.2-6.2L14 13l-3-3 3.5-3.5Z"/></svg><span><strong>Decaid settings</strong><small>Dashboard → Settings</small></span><b aria-hidden="true">↗</b></button></div><p class="decaid-navigation-note" role="status" hidden></p>';
+ const dashboardHelp=document.createElement('a');
+ dashboardHelp.className='support-issue-link';
+ dashboardHelp.href='https://decentespresso.com/docs/how_to_get_back_to_the_dashboard_in_decaid';
+ dashboardHelp.target='_blank';dashboardHelp.rel='noopener noreferrer';
+ dashboardHelp.textContent='How to return to the Decaid dashboard ↗';
+ navigation.append(dashboardHelp);
  navigation.querySelectorAll('[data-decaid-exit]').forEach(button=>button.onclick=()=>{
   const note=navigation.querySelector('.decaid-navigation-note');
   if(typeof window.decentApp?.exitToDashboard!=='function'){note.hidden=false;note.textContent='Open this skin inside Decaid to return to its dashboard.';return;}
