@@ -1,0 +1,33 @@
+.yield-dynamic-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.yield-dynamic-choice,.yield-energy-choice{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px;border:1px solid var(--atelier-border,#625138);border-radius:16px;background:var(--atelier-surface,#17130d);color:var(--atelier-text,#e4d4b7);text-align:left;font:inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.yield-dynamic-choice{min-height:140px}.yield-dynamic-choice strong,.yield-energy-choice strong{font-size:18px;font-weight:550;line-height:1.4}.yield-dynamic-choice small,.yield-energy-choice small{font-size:14px;color:var(--atelier-muted,#b9ad98);line-height:1.5}
+.yield-dynamic-choice .yield-finish-track{height:30px;margin:2px 0 6px}.yield-dynamic-choice .yield-finish-thumb{width:29px;height:29px}
+.yield-dynamic-choice[aria-pressed=true],.yield-energy-choice[aria-pressed=true]{border-color:var(--atelier-accent,#dfc695);background:var(--atelier-raised,#302719)}
+.yield-dynamic-choice:active,.yield-energy-choice:active{transform:scale(.98)}.yield-dynamic-choice:focus-visible,.yield-energy-choice:focus-visible{outline:2px solid var(--atelier-accent,#dfc695);outline-offset:3px}
+.yield-dynamics-card h5{margin:24px 0 14px;font-size:17px;font-weight:500}.yield-energy-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.yield-dynamic-speed{display:grid;grid-template-columns:1fr auto;gap:14px;margin:26px 0}.yield-dynamic-speed input{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--atelier-accent,#dfc695)}.yield-dynamic-speed output{color:var(--atelier-accent,#dfc695)}
+.yield-preview-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}.yield-finish-track:has(.yield-preview-range:focus-visible){outline:2px solid var(--atelier-accent,#dfc695);outline-offset:5px}
+.yield-dynamic-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;opacity:var(--yield-dynamic-strength,.16);transform:scaleX(var(--yield-dynamic-direction,1));transition:opacity .16s}
+[data-yield-direction=backward]{--yield-dynamic-direction:-1}
+.yield-dynamic-layer i{display:none;position:absolute;animation-duration:var(--yield-dynamic-duration,6s);animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-play-state:paused;animation-delay:calc(var(--mote)*-.38s);background:var(--yield-thumb,#f4fcff)}
+.yield-dynamic-layer i:nth-child(-n+3){display:block}
+[data-yield-dynamic-moving=true]>.yield-dynamic-layer i{animation-play-state:running}
+[data-yield-dynamic-moving=false]>.yield-dynamic-layer,[data-yield-dynamic=off]>.yield-dynamic-layer{opacity:0}
+[data-yield-dynamic=off]>.yield-dynamic-layer i{animation:none}
+[data-yield-dynamic=wake]>.yield-dynamic-layer i{inset:-70% -30%;border-radius:48%;background:radial-gradient(ellipse,transparent 34%,var(--yield-thumb,#fff) 46%,transparent 57%);animation-name:yield-dynamic-wake}
+[data-yield-dynamic=elastic]>.yield-dynamic-layer i{inset:20% -10%;height:22%;border-radius:50%;transform-origin:100% 50%;background:linear-gradient(90deg,transparent,var(--yield-thumb,#fff),transparent);animation-name:yield-dynamic-elastic}
+[data-yield-dynamic=elastic]>.yield-dynamic-layer i:nth-child(2){top:50%}[data-yield-dynamic=elastic]>.yield-dynamic-layer i:nth-child(3){top:75%}
+[data-yield-dynamic=tide]>.yield-dynamic-layer i{left:-25%;top:45%;width:150%;height:150%;border-radius:44% 48% 0 0;animation-name:yield-dynamic-tide}
+[data-yield-dynamic=tide]>.yield-dynamic-layer i:nth-child(2){opacity:.5;top:65%}[data-yield-dynamic=tide]>.yield-dynamic-layer i:nth-child(3){opacity:.35;top:30%}
+[data-yield-dynamic=comet]>.yield-dynamic-layer i{left:-40%;top:44%;width:40%;height:12%;border-radius:50%;background:linear-gradient(90deg,transparent,var(--yield-thumb,#fff));box-shadow:0 0 9px var(--yield-thumb,#fff);animation-name:yield-dynamic-comet}
+[data-yield-dynamic=comet]>.yield-dynamic-layer i:nth-child(2){top:28%;height:7%;opacity:.6}[data-yield-dynamic=comet]>.yield-dynamic-layer i:nth-child(3){top:68%;height:7%;opacity:.6}
+[data-yield-dynamic=rings]>.yield-dynamic-layer i{right:-3%;top:-25%;width:35%;height:150%;border:2px solid var(--yield-thumb,#fff);background:none;border-radius:50%;animation-name:yield-dynamic-rings}
+[data-yield-dynamic=sparkle]>.yield-dynamic-layer i{display:block;left:var(--mote-x);top:var(--mote-y);width:var(--yield-sprite-size,6px);height:var(--yield-sprite-size,6px);clip-path:polygon(50% 0,61% 36%,100% 50%,61% 63%,50% 100%,38% 63%,0 50%,38% 36%);animation-name:yield-dynamic-sparkle}
+@keyframes yield-dynamic-wake{0%,100%{transform:translate(-5%,calc(var(--yield-dynamic-travel)*-.5)) rotate(-9deg)}50%{transform:translate(5%,var(--yield-dynamic-travel)) rotate(9deg)}}
+@keyframes yield-dynamic-elastic{0%,100%{transform:translateY(calc(var(--yield-dynamic-travel)*-.5)) scaleX(.4);opacity:.25}45%{transform:translateY(var(--yield-dynamic-travel)) scaleX(1.12);opacity:1}65%{transform:translateY(0) scaleX(.93);opacity:.6}}
+@keyframes yield-dynamic-tide{0%,100%{transform:translateY(var(--yield-dynamic-travel)) rotate(-4deg)}50%{transform:translateY(calc(var(--yield-dynamic-travel)*-1)) rotate(4deg)}}
+@keyframes yield-dynamic-comet{0%{transform:translateX(-20%) translateY(0);opacity:0}15%,75%{opacity:1}100%{transform:translateX(370%) translateY(var(--yield-dynamic-travel));opacity:0}}
+@keyframes yield-dynamic-rings{0%{transform:scale(.15);opacity:0}18%{opacity:1}100%{transform:scale(2.5);opacity:0}}
+@keyframes yield-dynamic-sparkle{0%,25%,100%{transform:translate(0,var(--yield-dynamic-travel)) scale(.1);opacity:0}45%{transform:translate(3px,0) scale(var(--yield-dynamic-size,.55));opacity:1}70%{transform:translate(6px,calc(var(--yield-dynamic-travel)*-1)) scale(.4);opacity:.25}}
+@media(max-width:650px){.yield-dynamic-options{grid-template-columns:1fr}.yield-energy-options{grid-template-columns:1fr}.yield-dynamic-choice,.yield-energy-choice{padding:16px}}
+@media(prefers-reduced-motion:reduce){.yield-dynamic-layer{display:none}.yield-dynamic-choice,.yield-energy-choice{transition:none;transform:none}}

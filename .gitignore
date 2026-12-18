@@ -1,0 +1,53 @@
+# Local development and device data
+.runtime/
+upstream/
+.loop/
+.tripo/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+.openai/
+.hyperframes/
+.thumbnails/
+
+# Built skin and installable ZIPs are published in GitHub Releases.
+/dist/
+
+# Local work retained outside the distributed project.
+/assets/
+/brag-output*/
+/research/
+/test/
+/interaction-demo/
+/doc/
+/films/
+/showcase/
+/site/
+/docs/journey/
+/docs/guide/*
+!/docs/guide/Atelier-guide.html
+!/docs/guide/Atelier-guide.pdf
+!/docs/guide/Atelier-quick-reference.pdf
+
+# Unpackaged concepts, reference art and design tooling.
+/design/*-preview.html
+/design/*-options*.html
+!/design/motion-options-panel.html
+/design/options.html
+/design/options-inline.html
+/design/*.md
+/design/*.py
+/design/*.sh
+/design/convert-cad.cjs
+/design/tools/
+/design/assets/*.STEP
+/design/assets/*.blend*
+/design/assets/de1-cad.glb
+/design/assets/de1-tablet.glb
+/design/assets/de1-exterior.glb
+/design/assets/cups/*.png
+/design/assets/cups/*.prompt.txt

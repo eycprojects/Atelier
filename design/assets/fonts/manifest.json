@@ -1,0 +1,307 @@
+{
+  "retrievedAt": "2026-11-07T02:04:47.981194+00:00",
+  "usage": "Offline sleep-clock and quote font menus/typography only. Font binaries are unchanged Google Fonts web subsets.",
+  "families": [
+    {
+      "family": "Manrope",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Manrope%3Awght%40200..800&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/manrope",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "manrope-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/OFL.txt",
+      "licenseSha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "files": [
+        {
+          "file": "manrope-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSvfedN62Zw.woff2",
+          "bytes": 15212,
+          "sha256": "27eccb1f8944bc26f6511601bac9284786feb5e5bbb0c8035ff09ac63aaf7c52"
+        },
+        {
+          "file": "manrope-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2",
+          "bytes": 24436,
+          "sha256": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f"
+        }
+      ]
+    },
+    {
+      "family": "Outfit",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Outfit%3Awght%40100..900&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/outfit",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "outfit-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/OFL.txt",
+      "licenseSha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
+      "files": [
+        {
+          "file": "outfit-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2",
+          "bytes": 14760,
+          "sha256": "9e38b3f1575daba3435ef09d33a202585ed5bd204bd0a8c744955c750c2b9091"
+        },
+        {
+          "file": "outfit-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2",
+          "bytes": 32228,
+          "sha256": "92684e4acde79ef07758cd09380b7e01e9824d8b061eddeda046f78c166d7b12"
+        }
+      ]
+    },
+    {
+      "family": "Sora",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Sora%3Awght%40100..800&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/sora",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "sora-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/sora/OFL.txt",
+      "licenseSha256": "ba0b9729c9428ba79a0459ab8ec575791b51509dbec213e383d0316d37fec299",
+      "files": [
+        {
+          "file": "sora-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQspDqW1KX7wmA.woff2",
+          "bytes": 15556,
+          "sha256": "df4fca18912e29202b16286ab514798de8357c416b5e1f2dd31703994bec7a78"
+        },
+        {
+          "file": "sora-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDqW1KX4.woff2",
+          "bytes": 33672,
+          "sha256": "d2909123a6a8ed2f928055f002c32f63ee93496b470c1a344873f955111fca53"
+        }
+      ]
+    },
+    {
+      "family": "Newsreader",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Newsreader%3Aopsz%2Cwght%406..72%2C200..800&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/newsreader",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "newsreader-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/OFL.txt",
+      "licenseSha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8",
+      "files": [
+        {
+          "file": "newsreader-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK439DyjIJFJpeBZQ.woff2",
+          "bytes": 86628,
+          "sha256": "cbca001188852d514d8654be7ddc97868f039bdf986b926ec5c985c117853cfd"
+        },
+        {
+          "file": "newsreader-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjIJFJpc.woff2",
+          "bytes": 131848,
+          "sha256": "01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a"
+        }
+      ]
+    },
+    {
+      "family": "Fraunces",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Fraunces%3Aopsz%2Cwght%409..144%2C100..900&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/fraunces",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "fraunces-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/OFL.txt",
+      "licenseSha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "files": [
+        {
+          "file": "fraunces-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCFTeP2Xz5fU8w.woff2",
+          "bytes": 59540,
+          "sha256": "f120089b9440f3e35a980a2137347b1851ad46ee4b8ad5c63b6c07e053fa40e2"
+        },
+        {
+          "file": "fraunces-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/fraunces/v38/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeP2Xz5c.woff2",
+          "bytes": 67388,
+          "sha256": "48282a415ec22e31beaf0a0666e6fae0c8cbddcd0b1f6e729f27c3ade8a64e43"
+        }
+      ]
+    },
+    {
+      "family": "Cormorant Garamond",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond%3Awght%40300..700&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/cormorantgaramond",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "cormorant-garamond-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/OFL.txt",
+      "licenseSha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+      "files": [
+        {
+          "file": "cormorant-garamond-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKky2F7i6C.woff2",
+          "bytes": 33740,
+          "sha256": "9dc38267bdee93a653200ef3c1e8060e3f1399073432c415c683b419d3b50464"
+        },
+        {
+          "file": "cormorant-garamond-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+          "bytes": 37776,
+          "sha256": "5d618c462b7a5b74f442e1548880086af71764d9cc7d35c16ab45353da934621"
+        }
+      ]
+    },
+    {
+      "family": "Space Grotesk",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Space+Grotesk%3Awght%40300..700&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "space-grotesk-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt",
+      "licenseSha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+      "files": [
+        {
+          "file": "space-grotesk-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2",
+          "bytes": 18940,
+          "sha256": "952dddb45d2f96f71cbf3b7f510b24379afc3c89ea02fcf89d377b45d62c0166"
+        },
+        {
+          "file": "space-grotesk-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+          "bytes": 22288,
+          "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+        }
+      ]
+    },
+    {
+      "family": "Atkinson Hyperlegible",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible%3Awght%40400&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/atkinsonhyperlegible",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "atkinson-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/OFL.txt",
+      "licenseSha256": "f32d22b3908fcad2c86a74000614ec22e6a7f66ea7e867e616026a27aebdc143",
+      "files": [
+        {
+          "file": "atkinson-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/atkinsonhyperlegible/v12/9Bt23C1KxNDXMspQ1lPyU89-1h6ONRlW45G07JIoSwQ.woff2",
+          "bytes": 9384,
+          "sha256": "61eeb0eb8b881a84d069e67be1723f5b353b0b9b866ad8e7ad9dba66cdc4dabd"
+        },
+        {
+          "file": "atkinson-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/atkinsonhyperlegible/v12/9Bt23C1KxNDXMspQ1lPyU89-1h6ONRlW45G04pIo.woff2",
+          "bytes": 17208,
+          "sha256": "d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc"
+        }
+      ]
+    },
+    {
+      "family": "IBM Plex Mono",
+      "cssSource": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono%3Awght%40400&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "ibm-plex-mono-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt",
+      "licenseSha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "files": [
+        {
+          "file": "ibm-plex-mono-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1iEq129k.woff2",
+          "bytes": 13348,
+          "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+        },
+        {
+          "file": "ibm-plex-mono-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+          "bytes": 14708,
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+        }
+      ]
+    },
+    {
+      "family": "Bodoni Moda",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Bodoni+Moda%3Awght%40400..900&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/bodonimoda",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "bodoni-moda-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/OFL.txt",
+      "licenseSha256": "931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046",
+      "files": [
+        {
+          "file": "bodoni-moda-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/bodonimoda/v28/aFTH7PxzY382XsXX63LUYL6GYFcan6NJrKp-VPj1JuxQRgc.woff2",
+          "bytes": 14132,
+          "sha256": "1186669811d902f310c7872ec43bf6b3e379d9102129271f1252a43a65b79d6b"
+        },
+        {
+          "file": "bodoni-moda-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/bodonimoda/v28/aFTH7PxzY382XsXX63LUYL6GYFcan6NJrKp-VPj1KOxQ.woff2",
+          "bytes": 25884,
+          "sha256": "192ae876c21d9258d096a526dad5bddf37f0daa69cfe943cae5f6be5a52adda2"
+        }
+      ]
+    },
+    {
+      "family": "Alegreya",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Alegreya%3Awght%40400..900&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/alegreya",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "alegreya-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/OFL.txt",
+      "licenseSha256": "f6f60d5d4cf4f4b1fc4e41353c897a2f5a16e6396c0cd8fa8bdfd2f4586a9a68",
+      "files": [
+        {
+          "file": "alegreya-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/alegreya/v41/4UaBrEBBsBhlBjvfkSLvx6jx4w.woff2",
+          "bytes": 37856,
+          "sha256": "16b24f84da5ac12dc79ea1060e3fd4e299f19146f607021f81bcf0b8123fe5bd"
+        },
+        {
+          "file": "alegreya-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/alegreya/v41/4UaBrEBBsBhlBjvfkSLhx6g.woff2",
+          "bytes": 43476,
+          "sha256": "2431eca3ed8ed66e713cf7093d170d77a083a793a5f19a615506d63770abd973"
+        }
+      ]
+    },
+    {
+      "family": "Bebas Neue",
+      "cssSource": "https://fonts.googleapis.com/css2?family=Bebas+Neue%3Awght%40400&display=swap",
+      "repository": "https://github.com/google/fonts/tree/main/ofl/bebasneue",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "bebas-neue-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/OFL.txt",
+      "licenseSha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341",
+      "files": [
+        {
+          "file": "bebas-neue-latin-ext.woff2",
+          "subset": "latin-ext",
+          "source": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9Wdhyzbi.woff2",
+          "bytes": 8928,
+          "sha256": "16c95ce45a2922f52551d38d565d14c92cf257b8f219c89613407d81fdd21a39"
+        },
+        {
+          "file": "bebas-neue-latin.woff2",
+          "subset": "latin",
+          "source": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2",
+          "bytes": 13768,
+          "sha256": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412"
+        }
+      ]
+    }
+  ],
+  "expandedAt": "2026-11-07T04:26:16.106515+00:00"
+}

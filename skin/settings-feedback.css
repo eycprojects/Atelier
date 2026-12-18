@@ -1,0 +1,3 @@
+/* Individual scale composes with each control's existing motion without reflow. */
+[data-atelier-pressing]{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){[data-atelier-pressing]{outline:1px solid var(--atelier-accent,#d7bd85);outline-offset:2px}}

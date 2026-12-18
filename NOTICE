@@ -1,0 +1,27 @@
+Atelier for Decaid
+Copyright (C) 2026 coffeeianism
+SPDX-License-Identifier: GPL-3.0-or-later
+
+You may redistribute and modify Atelier's code under the GNU General Public
+License as published by the Free Software Foundation, either version 3 or
+(at your option) any later version. Atelier comes without any warranty,
+including implied warranties of merchantability or fitness for a particular
+purpose. See LICENSE for the full terms.
+
+For the corresponding source and build instructions, open the release
+matching the version in manifest.json and download the source archive.
+https://github.com/eycprojects/Atelier/releases
+
+Streamline.js
+Copyright (C) 2025-2026 Decent Espresso
+https://github.com/decentespresso/streamline-js/tree/26220074344195ed7f74a854e1a52368279a8095
+
+Atelier's adaptations recorded on 7 November 2026 include community
+translations, settings, recipe editing and maintenance procedures. Atelier
+uses its own sidebar, controls, local preferences and Decaid integration.
+See STREAMLINE-NOTICE.txt and STREAMLINE-COPYING.txt in the skin ZIP.
+
+Third-party components and assets retain their own notices and terms.
+The skin ZIP includes the Three.js, QR code and font licences, along with
+CAD-ATTRIBUTION.md. This software licence grants no additional rights to
+third-party models, artwork or trademarks.

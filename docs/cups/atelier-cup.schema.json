@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Atelier cup v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "name",
+    "maker",
+    "description",
+    "units",
+    "capacityMl",
+    "geometry",
+    "material",
+    "recommendedFillMl"
+  ],
+  "properties": {
+    "format": {
+      "const": "atelier-cup"
+    },
+    "version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "maker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "units": {
+      "const": "mm"
+    },
+    "capacityMl": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 750
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outerProfile",
+        "innerProfile",
+        "handle",
+        "shape"
+      ],
+      "properties": {
+        "outerProfile": {
+          "$ref": "#/$defs/profile"
+        },
+        "innerProfile": {
+          "$ref": "#/$defs/profile"
+        },
+        "handle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "widthMm",
+            "heightMm",
+            "tubeRadiusMm",
+            "centerHeightMm"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "widthMm": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 45
+            },
+            "heightMm": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 90
+            },
+            "tubeRadiusMm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "centerHeightMm": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 135
+            }
+          }
+        },
+        "shape": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "round",
+                "faceted",
+                "rounded-polygon",
+                "oval"
+              ]
+            },
+            "sides": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 16,
+              "default": 8
+            },
+            "roundness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.35
+            },
+            "depthRatio": {
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1,
+              "default": 0.85
+            },
+            "rotationDeg": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "default": 0
+            },
+            "roundRimMm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20,
+              "default": 4
+            },
+            "roundBaseMm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20,
+              "default": 2
+            }
+          }
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "color",
+        "interiorColor",
+        "roughness",
+        "glaze"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "ceramic",
+            "glass"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "interiorColor": {
+          "$ref": "#/$defs/color"
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95
+        },
+        "glaze": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "color",
+            "amount"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "none",
+                "speckle",
+                "drip",
+                "bands"
+              ]
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "recommendedFillMl": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 750,
+      "description": "Recommended drink amount; must not exceed capacityMl (maximum capacity)."
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "profile": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 24,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 60
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 140
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  }
+}

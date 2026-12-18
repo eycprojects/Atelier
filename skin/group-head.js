@@ -1,0 +1,25 @@
+(() => {
+ const screen=window.decaidConcepts[0].screen,brew=screen.querySelector('[data-brew]');
+ const activeModes=new Set(['espresso','flush','steam','hotWater','steamRinse']);
+ const guide=makeDialog('Start on the machine','The request has been sent. Use the highlighted group-head control if the machine is waiting for a physical start.');guide.classList.add('group-head-guide');
+ guide.querySelector('.sheet-body').innerHTML='<div class="ghc-dial" role="img" aria-label="Group-head controller: hot water at the top, steam on the right, coffee at the bottom, flush on the left and stop in the centre"><div class="ghc-mark ghc-water" data-ghc-operation="hotWater"></div><div class="ghc-mark ghc-flush" data-ghc-operation="flush"></div><div class="ghc-mark ghc-steam" data-ghc-operation="steam"></div><div class="ghc-mark ghc-coffee" data-ghc-operation="espresso"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 9h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5V9ZM19 10h2a3 3 0 0 1 0 6h-2M4 25h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="ghc-centre">STOP</div></div><div class="ghc-purge-wait" hidden aria-hidden="true"></div><h4 data-ghc-instruction></h4><p>This screen closes as soon as an operation starts. Stop will be available on the main screen.</p><button class="sheet-action" data-ghc-dismiss>Back to main screen</button>';
+ for(const mode of ['flush','steam'])guide.querySelector('[data-ghc-operation='+mode+']').innerHTML=screen.querySelector('[data-service='+mode+']').innerHTML;
+ guide.querySelector('.ghc-water').innerHTML='<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M14 3c-1.5 2.4-5 5.2-5 8a5 5 0 0 0 10 0c0-2.8-3.5-5.6-5-8ZM5 21q4 4 9 0t9 0M5 26q4 4 9 0t9 0"/></svg>';
+ guide.querySelector('.ghc-purge-wait').innerHTML=screen.querySelector('[data-service=steamRinse]')?.querySelector('svg')?.outerHTML||'';
+ const hint=document.createElement('small');hint.className='primary-hint';hint.textContent='Start at the group head';hint.hidden=true;brew.append(hint);
+ let operation=null,requestToken=null,dismissedToken=null;
+ function close(focusStop=false){const wasOpen=guide.open;operation=null;requestToken=null;if(wasOpen)guide.close();if(focusStop&&wasOpen)requestAnimationFrame(()=>{if(!guide.open&&activeModes.has(window.decaidGateway?.getState().mode)&&!brew.disabled)brew.focus({preventScroll:true});});}
+ function dismiss(){dismissedToken=requestToken;close();}
+ guide.querySelector('[data-ghc-dismiss]').onclick=dismiss;guide.querySelector('.sheet-close').onclick=dismiss;
+ guide.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+ guide.addEventListener('close',()=>{if(!guide.open&&requestToken!==null){dismissedToken=requestToken;operation=null;requestToken=null;}});
+ function show(mode,token){
+  const state=window.decaidGateway?.getState();
+  if(!activeModes.has(mode)||token===dismissedToken||!state?.online||!state.machineId||!state.groupHeadActive||activeModes.has(state.mode)||!['idle','heating','preheating'].includes(state.mode)||window.decaidMaintenance?.getState().active)return false;
+  operation=mode;requestToken=token;const instructions={espresso:['Start brewing on the machine','Press the coffee icon at 6 o’clock.'],flush:['Start flushing on the machine','Press the flush icon at 9 o’clock.'],steam:['Start steam on the machine','Press the steam icon at 3 o’clock.'],hotWater:['Start hot water on the machine','Press the hot-water icon at 12 o’clock.'],steamRinse:['Waiting for purge','Waiting for the machine to confirm the purge.']},purge=mode==='steamRinse';
+  guide.dataset.operation=mode;guide.querySelector('.sheet-header h3').textContent=instructions[mode][0];guide.querySelector('.sheet-header p').textContent=purge?'The app sends Purge directly to the machine. No group-head button is needed for this request.':'The request has been sent. Use the highlighted group-head control if the machine is waiting for a physical start.';
+  guide.querySelector('[data-ghc-instruction]').textContent=instructions[mode][1];guide.querySelector('.ghc-dial').hidden=purge;guide.querySelector('.ghc-purge-wait').hidden=!purge;guide.querySelectorAll('[data-ghc-operation]').forEach(element=>element.classList.toggle('selected',!purge&&element.dataset.ghcOperation===mode));if(!guide.open)guide.showModal();return true;
+ }
+ function render(){hint.hidden=true;brew.classList.remove('has-ghc-hint');if(!guide.open)return;const state=window.decaidGateway?.getState();if(!state?.online||!state.machineId||!state.mode||state.groupHeadActive===false||window.decaidMaintenance?.getState().active)close();else if(activeModes.has(state.mode))close(true);else if(!['idle','heating','preheating'].includes(state.mode))close();}
+ window.decaidGroupHead={show,close,render,snapshot:mode=>{if(activeModes.has(mode))close(true);else if(!mode||!['idle','heating','preheating'].includes(mode))close();},getState:()=>({open:guide.open,operation,requestToken})};
+})();

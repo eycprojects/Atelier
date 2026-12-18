@@ -1,0 +1,8 @@
+# Atelier Cup Companion: isolated subdomain only.
+# Overwrite client-supplied IP headers before routing to the Node application.
+RewriteEngine On
+RewriteRule ^ - [E=ATELIER_REMOTE_ADDR:%{REMOTE_ADDR}]
+RequestHeader unset X-Atelier-Client-IP
+RequestHeader set X-Atelier-Client-IP "%{ATELIER_REMOTE_ADDR}e"
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://cups.coffeeianism.com%{REQUEST_URI} [R=308,L]

@@ -1,0 +1,24 @@
+Streamline.js - A browser-native skin for Decent Espresso machines
+Copyright (C) 2025-2026 Decent Espresso
+
+Atelier includes community translations from src/ui/de1 gui translation - Sheet1.csv
+and adapts settings/editor/procedure behavior from Streamline.
+Source: https://github.com/allofmeng/streamline_project
+Revision: 26220074344195ed7f74a854e1a52368279a8095
+Atelier changes: native sidebar and controls, separate local preferences, host API integration.
+
+Streamline.js - A browser-native skin for Decent Espresso machines
+Copyright (C) 2025-2026 Decent Espresso
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.

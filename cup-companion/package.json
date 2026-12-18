@@ -1,0 +1,21 @@
+{
+  "name": "atelier-cup-companion",
+  "version": "0.9.29",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node hosting/build.mjs",
+    "start": "node dist-namecheap/app.js"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0",
+    "qrcode": "1.5.4"
+  }
+}

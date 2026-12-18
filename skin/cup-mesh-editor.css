@@ -1,0 +1,32 @@
+.cup-mesh-editor>.sheet-header{position:relative}
+.cup-mesh-files{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 24px}
+.cup-mesh-upload{flex:1 1 310px;min-width:0;max-width:100%}
+.cup-mesh-upload .cup-mesh-note{margin:10px 0 0}
+.cup-mesh-upload input{max-width:100%}
+.cup-mesh-files details{flex:1;min-width:min(220px,100%);font-size:15px;line-height:1.55;color:var(--atelier-muted,#b5a991)}
+.cup-mesh-files summary{cursor:pointer;padding:10px 0;color:var(--atelier-accent,#dfc695)}
+.cup-mesh-files details h4{margin:14px 0 4px;color:var(--atelier-text,#f3ecdf);font-size:15px}
+.cup-mesh-files details p{margin:8px 0}
+.cup-mesh-files a{color:var(--atelier-accent,#dfc695)}
+.cup-mesh-file{display:grid;gap:8px;font-weight:550}
+.cup-mesh-file input::file-selector-button{border:1px solid var(--atelier-border,#74654a);border-radius:999px;padding:7px 13px;margin-right:12px;background:var(--atelier-surface-raised,#29241b);color:var(--atelier-text,#f3ecdf);font:inherit;cursor:pointer}
+.cup-mesh-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+.cup-mesh-visual{min-width:0}
+.cup-mesh-visual .cup-workshop-stage{height:clamp(190px,39dvh,320px);border:1px solid var(--atelier-border,#74654a)}
+.cup-mesh-visual .cup-workshop-actions{margin:12px 0 0;gap:8px}
+.cup-mesh-fields{display:grid;gap:10px;min-width:0}
+.cup-mesh-fields>label{display:grid;gap:5px;font-size:15px}
+.cup-mesh-note{margin:0 0 5px;line-height:1.48;font-size:14px;color:var(--atelier-muted,#b5a991)}
+.cup-mesh-photo{padding-top:10px;border-top:1px solid var(--atelier-border,#74654a);display:grid;gap:10px;font-size:14px}
+.cup-mesh-photo [data-mesh-cutout-label]{display:flex;gap:10px;align-items:center;min-height:34px}
+.cup-mesh-photo input[type=checkbox]{accent-color:var(--atelier-accent,#dfc695)}
+.cup-mesh-photo-preview{display:flex;align-items:center;gap:12px}
+.cup-mesh-photo-preview img{width:74px;height:74px;object-fit:contain;border-radius:12px;border:1px solid var(--atelier-border,#74654a);background:var(--atelier-surface-raised,#29241b)}
+.cup-mesh-editor button[data-mesh-clear-photo]{min-height:42px}
+.cup-mesh-footer{margin:14px 0 0;justify-content:flex-end}
+.cup-mesh-resize{min-height:42px}
+.cup-editor .cup-editor-moves .cup-mesh-resize{width:max-content;min-width:48px;min-height:44px;box-sizing:border-box;padding-inline:10px;font-size:16px;white-space:nowrap}
+@media(max-width:690px){
+ .cup-mesh-layout{grid-template-columns:1fr}
+ .cup-mesh-files input{max-width:100%}
+}
